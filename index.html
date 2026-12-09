@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ravi Kiran D — Portfolio</title>
+<meta name="claude:search" content="A personal portfolio website for a data and MIS analyst, with live in-browser demos of automation projects and an interactive Power BI-style report with slicers, drill-down and cross-filtering. Visitors run the demos, explore the dashboards, and read the work history, skills and contact details. Also known as a resume site, CV website or analyst portfolio.">
+<meta name="description" content="Ravi Kiran D — Data Analyst, MIS Analyst and Process & Automation Specialist in Hyderabad. Live demos of Power BI, SQL, Python, Streamlit, Power Query, Power Apps, SAP and Salesforce automation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, precise, confident — a working analyst's portfolio that proves itself by running
+   IDEA: a scientific plate — the work drawn as labelled figures, then the tools themselves, live
+   PICTURE: the Salesforce → Python → SAP → Power BI pipeline; below, working replicas of each tool
+   COLOUR and TYPE: white ground, ink #10131a, carmine + prussian inks; Literata, tool UIs in system sans
+   LAYOUT: plate hero, impact band, experience, live demos in tabs, full-width interactive report */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e8eaee);--mute:light-dark(#555b66,#9aa1ad);--line:light-dark(#dfe2e7,#2a3039);--red:light-dark(#c1121f,#ff5a63);--blue:light-dark(#0b4f8a,#6fb0ef);--soft:light-dark(#f5f6f8,#161a21);--good:light-dark(#1a7f37,#4ac26b);--c3:light-dark(#c47f12,#f0b44f);--c4:light-dark(#5b97cf,#a6cdf3);--c5:light-dark(#6b7480,#a3abb6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Literata",Georgia,serif;overflow-x:clip}
+a{color:var(--blue)}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+h1,h2,h3{font-weight:600;line-height:1.1;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:28px}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:16px;padding:8px max(5vw,16px);flex-wrap:wrap}
+.brand{font-weight:700;text-decoration:none;color:var(--ink);font-size:18px;margin-right:auto}
+.links{display:flex;gap:4px 18px;flex-wrap:wrap}
+.links a{color:var(--ink);text-decoration:none;font-size:15px;padding:8px 2px;min-height:44px;display:inline-flex;align-items:center}
+.links a:hover{color:var(--red)}
+@media(max-width:600px){.links{width:100%;overflow-x:auto;flex-wrap:nowrap}.links a{flex:none}}
+</style>
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="#top">Ravi Kiran D</a>
+    <div class="links">
+      <a href="#work">Experience</a><a href="#projects">Live projects</a><a href="#dashboards">Dashboards</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(40px,6vw,64px);line-height:1.02;margin-bottom:14px}
+.role{font-size:19px;color:var(--red);margin:0 0 22px}
+.lede{color:var(--mute);margin:0 0 28px;max-width:62ch}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:4px;font:600 16px "Literata",serif;text-decoration:none;border:1.5px solid var(--ink);color:var(--ink);background:none;cursor:pointer}
+.btn.pri{background:var(--ink);color:var(--bg)}.btn:hover{border-color:var(--red)}.btn.pri:hover{background:var(--red);border-color:var(--red);color:#fff}
+.where{margin-top:20px;font-size:15px;color:var(--mute)}
+.plate{border:1px solid var(--line);background:var(--soft);padding:12px;border-radius:6px;margin:0}
+.plate figcaption{font-size:14px;color:var(--mute);padding:10px 6px 2px}
+.plate svg{display:block;width:100%;height:auto}
+.plate .lbl{font:600 15px "Literata",serif;fill:var(--ink)}
+.plate .sub{font:13px "Literata",serif;fill:var(--mute)}
+.plate .note{font:italic 13px "Literata",serif;fill:var(--red)}
+.flow{stroke:var(--blue);stroke-width:2.2;fill:none;stroke-dasharray:6 6;animation:run 1.6s linear infinite}
+@keyframes run{to{stroke-dashoffset:-24}}
+@media(max-width:860px){.hero{grid-template-columns:1fr}}
+</style>
+<header class="band" id="top">
+  <div class="wrap hero">
+    <div>
+      <h1>Ravi Kiran D</h1>
+      <p class="role">Data Analyst · MIS Analyst · Process &amp; Automation Specialist</p>
+      <p class="lede">About three years of MIS reporting and automation, first in healthcare and now in finance. I work in Power BI, Power Query, Excel/VBA, SQL and Python, and I like taking reports that eat up hours every week and making them run on their own.</p>
+      <div class="cta">
+        <a class="btn pri" href="#projects">Try my projects live</a>
+        <a class="btn" href="#dashboards">Open dashboards</a>
+        <a class="btn" href="#contact">Contact</a>
+      </div>
+      <p class="where">Hyderabad, India · Currently MIS Analyst at EC Council</p>
+    </div>
+    <figure class="plate">
+      <svg viewBox="0 0 640 400" role="img" aria-label="Diagram: Salesforce billing data flows through Python validation into SAP invoices and Power BI dashboards">
+        <defs>
+          <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--blue)"/></marker>
+          <linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--bg)"/><stop offset="1" stop-color="var(--soft)"/></linearGradient>
+          <g id="db"><ellipse cx="0" cy="0" rx="46" ry="12" fill="url(#g)" stroke="var(--ink)" stroke-width="1.5"/><path d="M-46 0v52a46 12 0 0 0 92 0V0" fill="url(#g)" stroke="var(--ink)" stroke-width="1.5"/><path d="M-46 18a46 12 0 0 0 92 0M-46 36a46 12 0 0 0 92 0" fill="none" stroke="var(--line)" stroke-width="1.5"/></g>
+        </defs>
+        <use href="#db" x="80" y="150"/>
+        <text class="lbl" x="80" y="236" text-anchor="middle">Salesforce</text>
+        <text class="sub" x="80" y="254" text-anchor="middle">billing data</text>
+        <rect x="232" y="128" width="176" height="104" rx="8" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.5"/>
+        <rect x="232" y="128" width="176" height="26" rx="8" fill="var(--blue)"/><rect x="232" y="146" width="176" height="8" fill="var(--blue)"/>
+        <circle cx="248" cy="141" r="4" fill="#fff" opacity=".8"/><circle cx="262" cy="141" r="4" fill="#fff" opacity=".6"/>
+        <text class="lbl" x="320" y="184" text-anchor="middle">Python · Streamlit</text>
+        <text class="sub" x="320" y="206" text-anchor="middle">validate · clean · reshape</text>
+        <use href="#db" x="560" y="66"/>
+        <text class="lbl" x="560" y="152" text-anchor="middle">SAP</text>
+        <text class="sub" x="560" y="170" text-anchor="middle">invoice entries</text>
+        <rect x="502" y="232" width="116" height="86" rx="6" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.5"/>
+        <rect x="516" y="286" width="14" height="20" fill="var(--blue)"/><rect x="536" y="270" width="14" height="36" fill="var(--blue)"/><rect x="556" y="258" width="14" height="48" fill="var(--red)"/><rect x="576" y="276" width="14" height="30" fill="var(--blue)"/>
+        <path d="M514 252h32" stroke="var(--line)" stroke-width="3"/>
+        <text class="lbl" x="560" y="340" text-anchor="middle">Power BI</text>
+        <text class="sub" x="560" y="358" text-anchor="middle">P&amp;L · revenue · spend</text>
+        <path class="flow" d="M128 180H228" marker-end="url(#ar)"/>
+        <path class="flow" d="M408 160C460 160 470 96 508 96" marker-end="url(#ar)"/>
+        <path class="flow" d="M408 200C460 200 460 270 498 270" marker-end="url(#ar)"/>
+        <path d="M320 128V70h-70" stroke="var(--red)" fill="none"/><circle cx="320" cy="128" r="3" fill="var(--red)"/>
+        <text class="note" x="244" y="62" text-anchor="end">replaced daily</text>
+        <text class="note" x="244" y="78" text-anchor="end">manual entry</text>
+        <path d="M80 210V316h80" stroke="var(--red)" fill="none"/><circle cx="80" cy="210" r="3" fill="var(--red)"/>
+        <text class="note" x="168" y="312">raw extracts in,</text>
+        <text class="note" x="168" y="328">clean reports out</text>
+      </svg>
+      <figcaption>Fig. 1 — Salesforce-to-SAP invoice automation at EC Council, which also feeds the finance dashboards. Try it live below.</figcaption>
+    </figure>
+  </div>
+</header>
+
+<style>
+.stats{background:var(--ink);color:var(--bg)}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.stat b{display:block;font-size:clamp(36px,5vw,52px);line-height:1;color:var(--bg)}
+.stat b em{font-style:normal;color:var(--red)}
+.stat span{display:block;margin-top:10px;font-size:15px;opacity:.8;max-width:24ch}
+@media(max-width:760px){.stats .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band stats" aria-label="Impact">
+  <div class="wrap">
+    <div class="stat"><b>~3<em> yrs</em></b><span>in MIS reporting, analytics and automation</span></div>
+    <div class="stat"><b>80<em>%</em></b><span>better workflow efficiency after replacing tracking sheets with Power Apps</span></div>
+    <div class="stat"><b>60<em>%</em></b><span>less time spent on daily, weekly and monthly reports</span></div>
+    <div class="stat"><b>15+<em> hrs</em></b><span>of manual reporting saved every week with VBA macros</span></div>
+  </div>
+</section>
+
+<style>
+.job{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:16px 40px;padding:28px 0;border-top:1px solid var(--line)}
+.job:last-child{border-bottom:1px solid var(--line)}
+.job h3{font-size:22px}
+.job .org{color:var(--red);font-weight:600;margin-top:6px}
+.job time{display:block;color:var(--mute);font-size:15px;margin-top:6px;white-space:nowrap}
+.job ul{margin:0;padding-left:20px}.job li{margin:0 0 8px;max-width:70ch}
+.now{display:inline-block;font-size:13px;border:1px solid var(--red);color:var(--red);border-radius:20px;padding:1px 10px;margin-top:10px}
+@media(max-width:760px){.job{grid-template-columns:1fr}}
+</style>
+<section class="band" id="work">
+  <div class="wrap">
+    <h2>Experience</h2>
+    <article class="job">
+      <div><h3>MIS Analyst</h3><div class="org">EC Council</div><time>Apr 2026 – Present</time><span class="now">Current role</span></div>
+      <ul>
+        <li>Automated how invoices move from Salesforce to SAP, which the finance team used to enter by hand every day.</li>
+        <li>Wrote Python scripts and a Streamlit app so finance can upload raw extracts and get clean reports back.</li>
+        <li>Combined SAP and Salesforce data in Power Query, so one Excel model now feeds all finance reports.</li>
+        <li>Look after the Power BI dashboards for P&amp;L, revenue and spend that managers use in monthly reviews.</li>
+        <li>Send out daily, weekly and monthly reports to stakeholders, most of which now refresh automatically.</li>
+        <li>Track revenue and expense trends and raise big variances with managers before month-end close.</li>
+      </ul>
+    </article>
+    <article class="job">
+      <div><h3>Data Analyst</h3><div class="org">Cotiviti India Pvt Ltd</div><time>Jul 2024 – Feb 2025</time></div>
+      <ul>
+        <li>Built Power Apps to replace the team's manual tracking sheets, improving workflow efficiency by 80%.</li>
+        <li>Used Python to clean up and merge large Excel and CSV files that used to take hours to sort by hand.</li>
+        <li>Made Power BI dashboards for KPIs, revenue trends and customer churn, fed by Power Query pipelines.</li>
+        <li>Set up email alerts, reports and reminders with Power Automate and VBA, so nobody had to chase updates.</li>
+        <li>Handled SQL and Excel data pulls for BI reports and trimmed heavy workbooks that were slow to open.</li>
+      </ul>
+    </article>
+    <article class="job">
+      <div><h3>MIS Analyst</h3><div class="org">Eclat Health Solutions</div><time>Aug 2023 – Jul 2024</time></div>
+      <ul>
+        <li>Automated daily, weekly and monthly reports with VBA, Power Query and SQL, cutting time by 60%.</li>
+        <li>Wrote Pandas scripts to clean and reconcile claims data arriving daily from several source files.</li>
+        <li>Built Power BI and Tableau dashboards tracking claims processing, team KPIs and customer service trends.</li>
+        <li>Gave team leads Power Query templates they could refresh themselves instead of waiting on MIS.</li>
+        <li>Ran data validation checks with other teams so everyone worked from the same, correct numbers.</li>
+      </ul>
+    </article>
+    <article class="job">
+      <div><h3>MIS Analyst</h3><div class="org">Family Health Plan Pvt Ltd</div><time>Nov 2022 – Aug 2023</time></div>
+      <ul>
+        <li>Replaced repetitive manual reporting with VBA macros, saving the team over 15 hours every week.</li>
+        <li>Pulled claims data together in Power Query and built dashboards showing where claims were getting stuck.</li>
+        <li>Used historical claims data to build simple forecasting models for upcoming claim volumes.</li>
+        <li>Put together the monthly business review deck and walked managers through the numbers.</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<style>
+#projects{background:var(--soft)}
+.dintro{color:var(--mute);max-width:70ch;margin:-12px 0 28px}
+.tabs{display:flex;gap:8px;overflow-x:auto;margin-bottom:16px;padding-bottom:4px}
+.tabs button{flex:none;min-height:44px;padding:0 16px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:4px;font:600 15px "Literata",serif;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.case{display:grid;grid-template-columns:minmax(0,1.1fr) repeat(3,minmax(0,1fr));gap:20px;padding:20px 22px;background:var(--bg);border:1px solid var(--line);border-radius:8px 8px 0 0;border-bottom:0}
+.case h3{font-size:21px}.case .at{color:var(--red);font-size:14px;margin-top:6px}
+.case dt{font-weight:600;font-size:13px;color:var(--blue)}.case dd{margin:2px 0 0;font-size:15px;color:var(--mute)}
+.case .res dd{color:var(--ink);font-weight:600}
+.tg{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.tg span{font-size:13px;padding:1px 9px;border-radius:20px;border:1px solid var(--line)}
+.demo{border:1px solid var(--line);border-radius:0 0 8px 8px;background:var(--bg);padding:clamp(14px,2vw,22px);min-height:420px}
+@media(max-width:860px){.case{grid-template-columns:1fr 1fr}.case>div:first-child{grid-column:1/-1}}
+@media(max-width:520px){.case{grid-template-columns:1fr}}
+/* shared tool-UI parts */
+.ui{font:14px/1.45 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+.ui button,.ui input,.ui select{font:inherit;color:inherit}
+.t{width:100%;border-collapse:collapse;font-size:13px}
+.t th{text-align:left;font-weight:600;color:var(--mute);padding:7px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+.t td{padding:7px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+.t .n{text-align:right;font-variant-numeric:tabular-nums}
+.empty{color:var(--mute);text-align:center;padding:24px!important;white-space:normal!important}
+.pill{display:inline-block;font-size:12px;padding:1px 8px;border-radius:10px;border:1px solid var(--line);color:var(--mute)}
+.pill.valid{color:var(--blue);border-color:currentColor}.pill.posted{color:var(--good);border-color:currentColor}.pill.exception{color:var(--red);border-color:currentColor}
+tr.exception td{background:color-mix(in srgb,var(--red) 8%,transparent)}
+tr.flash td,td.flash{animation:fl 1.2s ease-out}
+@keyframes fl{from{background:color-mix(in srgb,var(--good) 30%,transparent)}}
+.run{min-height:44px;padding:0 20px;border:0;border-radius:4px;background:var(--blue);color:#fff!important;font-weight:600;cursor:pointer}
+.run:disabled{opacity:.55;cursor:wait}
+.ghost{min-height:40px;padding:0 14px;border:1px solid var(--line);background:var(--bg);border-radius:4px;cursor:pointer}
+.ghost:hover{border-color:var(--blue)}
+.muted{color:var(--mute);font-size:13px}
+.dctl{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:14px 0}
+.mono{font-family:ui-monospace,Consolas,monospace;font-size:12.5px}
+.miss{color:var(--red)}
+.bil{display:flex;flex-direction:column;align-items:flex-start;gap:16px;padding:40px 10px;font-size:17px}
+</style>
+<section class="band" id="projects">
+  <div class="wrap">
+    <h2>Projects you can run</h2>
+    <p class="dintro">Each project below works right here in your browser. Click Run, upload a file, refresh the query or add a task, the same way the teams use the real tools. They are rebuilt with sample data, since the originals run on company systems.</p>
+    <div class="tabs" id="ptabs" role="tablist" aria-label="Projects"></div>
+    <div class="case" id="pcase"></div>
+    <div class="demo" id="pdemo" role="tabpanel"><p class="muted">Loading demo…</p></div>
+  </div>
+</section>
+
+<style>
+/* Salesforce → SAP */
+.sfc{display:grid;grid-template-columns:minmax(0,1fr) 210px minmax(0,1fr);gap:16px;align-items:start}
+.pane{border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.ph{padding:9px 12px;color:#fff;font-weight:600;font-size:13px}
+.ph.sf{background:#0b5cab}.ph.sap{background:#354a5f}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.steps li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px;padding:8px;border-radius:6px;border:1px solid var(--line);font-size:13px}
+.steps i{width:24px;height:24px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:700}
+.steps li.active{border-color:var(--blue)}.steps li.active i{border-color:var(--blue);border-top-color:transparent;animation:spin .8s linear infinite}
+.steps li.done i{background:var(--good);border-color:var(--good);color:#fff}
+.steps small{display:block;color:var(--mute)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.exh{margin:18px 0 8px;font-size:15px}
+.ex{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:10px 12px;border:1px solid color-mix(in srgb,var(--red) 40%,var(--line));border-radius:6px;margin-bottom:8px;flex-wrap:wrap}
+.ex span{color:var(--red);font-size:13px}
+@media(max-width:980px){.sfc{grid-template-columns:1fr}.steps{flex-direction:row;overflow-x:auto}.steps li{flex:none;width:180px}}
+</style>
+
+<style>
+/* Streamlit */
+.stw{display:grid;grid-template-columns:230px minmax(0,1fr);border:1px solid var(--line);border-radius:6px;overflow:hidden;font:15px/1.5 "Source Sans 3",system-ui,sans-serif}
+.sts{background:light-dark(#f0f2f6,#1c1f27);padding:18px}
+.sts h4{margin:0 0 12px;font-size:15px}
+.ck{display:flex;gap:8px;align-items:flex-start;margin:0 0 10px;font-size:14px;cursor:pointer}
+.ck input{width:18px;height:18px;margin-top:2px;accent-color:#ff4b4b;flex:none}
+.stm{padding:22px}
+.stm h3{font:700 26px "Source Sans 3",sans-serif;margin-bottom:4px}
+.drop{display:block;border:1px dashed var(--mute);border-radius:8px;padding:18px;background:light-dark(#f8f9fb,#181b22);cursor:pointer;margin:14px 0 10px}
+.drop input{display:block;margin-top:8px;font-size:14px;max-width:100%}
+.drop.over{border-color:#ff4b4b}
+.stb{min-height:42px;padding:0 16px;border:1px solid #ff4b4b;color:#ff4b4b;background:none;border-radius:8px;cursor:pointer;font-weight:600}
+.stb.p{background:#ff4b4b;color:#fff}
+.met{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin:18px 0}
+.met div small{display:block;font-size:13px;color:var(--mute)}.met div b{font-size:28px;font-weight:600}
+.stt{display:flex;gap:2px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.stt button{border:0;background:none;padding:8px 14px;cursor:pointer;border-bottom:2px solid transparent;min-height:40px}
+.stt button.on{border-color:#ff4b4b;color:#ff4b4b}
+td.fx{background:color-mix(in srgb,var(--good) 14%,transparent)}
+@media(max-width:700px){.stw{grid-template-columns:1fr}}
+</style>
+
+<style>
+/* Python */
+.pyw{display:grid;grid-template-columns:260px minmax(0,1fr);gap:16px}
+.fl{border:1px solid var(--line);border-radius:6px;padding:12px}
+.fl h4{margin:0 0 8px;font-size:14px}
+.fl label{display:flex;gap:8px;align-items:center;padding:6px 0;font-size:13px;cursor:pointer}
+.fl input[type=checkbox]{width:18px;height:18px;flex:none}
+.fl select{width:100%;min-height:40px;margin-top:6px;border:1px solid var(--line);border-radius:4px;background:var(--bg);padding:0 8px}
+.code{background:#0f141b;color:#d6dde6;border-radius:6px;padding:12px 0;font:12.5px/1.6 ui-monospace,Consolas,monospace;overflow-x:auto}
+.code div{padding:0 14px;white-space:pre;border-left:3px solid transparent}
+.code div.on{background:#1d2a3a;border-color:#ffd43b}
+.code .s{color:#9ece6a}.code .c{color:#7a8594}.code .k{color:#7aa2f7}
+.con{background:#000;color:#b8f5c4;font:12.5px/1.6 ui-monospace,Consolas,monospace;border-radius:6px;padding:10px 14px;min-height:120px;margin-top:10px;white-space:pre-wrap}
+.mail{border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-top:16px}
+.mail .mh{background:var(--soft);padding:10px 14px;font-size:13px;border-bottom:1px solid var(--line)}
+.mail .mh div{display:flex;gap:8px}.mail .mh b{width:64px;flex:none;color:var(--mute);font-weight:600}
+.mail .mb{padding:14px}
+.att{display:inline-flex;gap:6px;align-items:center;border:1px solid var(--line);border-radius:4px;padding:4px 10px;font-size:13px;margin-top:10px}
+.att i{width:14px;height:16px;background:#217346;border-radius:2px;display:inline-block}
+.bad{color:var(--red);font-weight:600}
+@media(max-width:820px){.pyw{grid-template-columns:1fr}}
+</style>
+
+<style>
+/* Excel / Power Query */
+.xl{border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.xr{background:#217346;color:#fff;display:flex;gap:18px;padding:6px 14px;font-size:13px;flex-wrap:wrap}
+.xr span.on{border-bottom:2px solid #fff}
+.xrib{display:flex;gap:10px;align-items:center;padding:10px 14px;background:var(--soft);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.xrib button{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:56px;padding:6px 12px;border:1px solid transparent;background:none;border-radius:4px;cursor:pointer;font-size:12.5px}
+.xrib button:hover{border-color:var(--line);background:var(--bg)}
+.xrib svg{width:24px;height:24px}
+.xb{display:grid;grid-template-columns:minmax(0,1fr) 280px}
+.grid2{overflow-x:auto;border-right:1px solid var(--line)}
+.xg{border-collapse:collapse;font-size:13px;width:100%}
+.xg th{background:var(--soft);color:var(--mute);font-weight:400;border:1px solid var(--line);padding:2px 8px;font-size:12px}
+.xg td{border:1px solid var(--line);padding:5px 10px;white-space:nowrap;min-width:72px}
+.xg td.h{font-weight:600;background:color-mix(in srgb,#217346 12%,transparent)}
+.xg td.tot{font-weight:700}.xg .n{text-align:right;font-variant-numeric:tabular-nums}
+.qs{padding:12px}
+.qs h4{margin:0 0 6px;font-size:14px}
+.qs ol{list-style:none;margin:0 0 10px;padding:0}
+.qs li button{display:flex;gap:8px;align-items:center;width:100%;text-align:left;padding:6px 8px;border:0;background:none;border-radius:3px;cursor:pointer;min-height:34px;font-size:13px}
+.qs li button.sel{background:color-mix(in srgb,#217346 16%,transparent)}
+.qs li i{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--line);flex:none}
+.qs li.ok i{background:var(--good);border-color:var(--good)}
+.mcode{background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:8px;font:12px/1.5 ui-monospace,Consolas,monospace;white-space:pre-wrap;word-break:break-word;min-height:84px}
+.xs{display:flex;justify-content:space-between;gap:12px;padding:5px 14px;background:var(--soft);border-top:1px solid var(--line);font-size:12.5px;color:var(--mute);flex-wrap:wrap}
+@media(max-width:820px){.xb{grid-template-columns:1fr}.grid2{border-right:0;border-bottom:1px solid var(--line)}}
+</style>
+
+<style>
+/* Power Apps */
+.paw{display:grid;grid-template-columns:360px minmax(0,1fr);gap:24px;align-items:start}
+.phone{width:min(100%,340px);margin:0 auto;border:10px solid #1b1b1f;border-radius:32px;overflow:hidden;background:var(--bg);height:600px;display:flex;flex-direction:column}
+.pah{background:#742774;color:#fff;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pah b{font-size:17px}
+.pah button{background:#fff;color:#742774!important;border:0;border-radius:4px;min-height:36px;padding:0 12px;font-weight:600;cursor:pointer}
+.paf{display:flex;gap:6px;padding:10px;overflow-x:auto;border-bottom:1px solid var(--line)}
+.paf button{flex:none;border:1px solid var(--line);background:var(--bg);border-radius:16px;padding:4px 12px;min-height:34px;font-size:13px;cursor:pointer}
+.paf button.on{background:#742774;color:#fff!important;border-color:#742774}
+.pal{flex:1;overflow-y:auto}
+.it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:12px 14px;border-bottom:1px solid var(--line);cursor:pointer;width:100%;text-align:left;background:none;border-left:0;border-right:0;border-top:0}
+.it:hover{background:var(--soft)}
+.it b{font-weight:600;font-size:14px}
+.it small{color:var(--mute);font-size:12.5px;grid-column:1}
+.st{font-size:12px;padding:2px 8px;border-radius:10px;align-self:start;white-space:nowrap}
+.st.Open{background:color-mix(in srgb,var(--c5) 18%,transparent)}.st.Inprogress{background:color-mix(in srgb,var(--blue) 18%,transparent);color:var(--blue)}.st.Done{background:color-mix(in srgb,var(--good) 18%,transparent);color:var(--good)}
+.od{color:var(--red);font-weight:600}
+.paform{padding:16px;display:flex;flex-direction:column;gap:12px}
+.paform label{font-size:13px;font-weight:600;display:flex;flex-direction:column;gap:4px}
+.paform input,.paform select{min-height:44px;border:1px solid var(--line);border-radius:4px;padding:0 10px;background:var(--bg);font-size:16px}
+.pab{display:flex;gap:8px}.pab button{flex:1;min-height:44px;border-radius:4px;border:1px solid #742774;background:none;cursor:pointer;font-weight:600}
+.pab .go{background:#742774;color:#fff!important}
+.flows h4{margin:0 0 10px;font-size:15px}
+.fc{border:1px solid var(--line);border-radius:6px;padding:12px;margin-bottom:10px;display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.fc b{display:block;font-size:14px}.fc small{color:var(--mute)}
+.fc .dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#0066ff;margin-right:6px}
+.lg{list-style:none;margin:0;padding:0;max-height:300px;overflow-y:auto;border:1px solid var(--line);border-radius:6px}
+.lg li{padding:8px 12px;border-bottom:1px solid var(--line);font-size:13px}
+.lg li span{color:var(--mute);margin-right:6px}
+.lg li.new{animation:fl 1.2s ease-out}
+@media(max-width:820px){.paw{grid-template-columns:1fr}}
+</style>
+
+<style>
+#dashboards{background:var(--bg)}
+.pbi{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:light-dark(#eaeaea,#0b0d11)}
+.pbar{display:flex;justify-content:space-between;gap:10px;align-items:center;background:#252423;color:#fff;padding:9px 16px;font-size:13px;flex-wrap:wrap}
+.pbar span{opacity:.7}
+.ptb{display:flex;gap:2px;background:var(--bg);border-bottom:1px solid var(--line);overflow-x:auto;padding:0 8px}
+.ptb button{flex:none;border:0;background:none;padding:10px 16px;min-height:44px;cursor:pointer;border-bottom:3px solid transparent;font-weight:600;color:var(--mute)!important}
+.ptb button.on{border-color:#f2c811;color:var(--ink)!important}
+.slc{display:flex;gap:10px 22px;align-items:center;flex-wrap:wrap;padding:12px 14px;background:var(--bg);border-bottom:1px solid var(--line)}
+.sg{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.sl{font-size:12.5px;color:var(--mute);font-weight:600}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.seg button{border:0;border-right:1px solid var(--line);background:var(--bg);padding:0 12px;min-height:36px;cursor:pointer;font-size:13px}
+.seg button:last-child{border-right:0}
+.seg button.on{background:var(--ink);color:var(--bg)!important}
+.chip{border:1px solid var(--line);background:var(--bg);border-radius:16px;padding:0 12px;min-height:34px;cursor:pointer;font-size:13px}
+.chip.on{background:color-mix(in srgb,var(--blue) 14%,var(--bg));border-color:var(--blue);color:var(--blue)!important;font-weight:600}
+.fp{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-left:auto}
+.fp span{font-size:12.5px;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:2px 10px}
+.rst{border:0;background:none;color:var(--red)!important;cursor:pointer;min-height:34px;font-size:13px;font-weight:600}
+.pcv{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:10px;padding:12px}
+.kp{grid-column:span 3;background:var(--bg);border-radius:4px;padding:12px 14px;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.k5 .kp{grid-column:span 12}
+.kps{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.kp small{display:block;color:var(--mute);font-size:13px}
+.kp strong{display:block;font-size:clamp(22px,2.3vw,28px);line-height:1.25;white-space:nowrap;font-weight:600}
+.kp em{font-style:normal;font-size:12.5px;white-space:nowrap}.kp em span{color:var(--mute)}
+.gd{color:var(--good)}.bd{color:var(--red)}.mu{color:var(--mute)}
+.kp svg{display:block;width:100%;height:28px;margin-top:6px}
+.vis{background:var(--bg);border-radius:4px;padding:12px 14px;box-shadow:0 1px 2px rgba(0,0,0,.08);grid-column:span 6;display:flex;flex-direction:column}
+.vis.s4{grid-column:span 4}.vis.s5{grid-column:span 5}.vis.s7{grid-column:span 7}.vis.s8{grid-column:span 8}.vis.s12{grid-column:span 12}
+.vh{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:8px;flex-wrap:wrap}
+.vh h4{margin:0;font-size:14px;font-weight:600}
+.vh small{color:var(--mute);font-size:12.5px}
+.cv{position:relative;height:280px}
+.cv.tall{height:320px}
+.nolib{display:grid;place-items:center;height:100%;color:var(--mute);font-size:13px;text-align:center}
+.mx td,.mx th{text-align:right}.mx td:first-child,.mx th:first-child{text-align:left}
+.mx tbody tr{cursor:pointer}.mx tbody tr:hover td{outline:1px solid var(--line)}
+.mx tr.dim td{opacity:.4}
+.mx tfoot td{font-weight:700;border-top:2px solid var(--ink)}
+.db{position:relative}.db i{position:absolute;inset:4px auto 4px 0;background:color-mix(in srgb,var(--blue) 18%,transparent);border-radius:2px}
+.db b{position:relative;font-weight:400}
+.srt th{cursor:pointer;user-select:none}.srt th:hover{color:var(--ink)}
+.fn{display:flex;flex-direction:column;gap:8px;padding-top:6px}
+.fnr{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:10px;align-items:center;font-size:13px}
+.fnr div{height:30px;background:var(--blue);border-radius:2px;margin:0 auto;display:flex;align-items:center;justify-content:center;color:#fff;font-size:12.5px;font-weight:600;white-space:nowrap;min-width:fit-content;padding:0 8px}
+.cpy{border:1px solid var(--line);background:var(--bg);border-radius:4px;min-height:32px;padding:0 10px;cursor:pointer;font-size:12.5px}
+.dnote{font-size:14px;color:var(--mute);margin-top:14px}
+@media(max-width:900px){.vis,.vis.s4,.vis.s5,.vis.s7,.vis.s8{grid-column:span 12}}
+@media(max-width:520px){.pcv{padding:8px;gap:8px}.cv{height:240px}.cv.tall{height:260px}}
+</style>
+<section class="band" id="dashboards">
+  <div class="wrap">
+    <h2>Power BI dashboards</h2>
+    <p class="dintro">An interactive report built the way I build them at work. Use the slicers, click any bar, slice or table row to cross-filter the whole page, and switch the trend from quarters to months to drill down. Hover any chart for exact values.</p>
+    <div class="pbi ui" id="pbi">
+      <div class="pbar"><b>Ravi Kiran D · Finance &amp; operations report</b><span id="pref">Sample data · FY 2025–26</span></div>
+      <div class="ptb" id="pgt" role="tablist" aria-label="Report pages"></div>
+      <div class="slc" id="slc"></div>
+      <div class="pcv" id="pcv"><p class="muted" style="grid-column:1/-1">Loading report…</p></div>
+    </div>
+    <p class="dnote">All figures are sample data made up for this portfolio. The real dashboards hold confidential company data.</p>
+  </div>
+</section>
+
+<style>
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:0 48px}
+.sk{padding:20px 0;border-top:1px solid var(--line)}
+.sk h3{font-size:19px;margin-bottom:12px;color:var(--blue)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{font-size:14px;padding:5px 12px;border:1px solid var(--line);border-radius:4px}
+</style>
+<section class="band" id="skills" style="background:var(--soft)">
+  <div class="wrap">
+    <h2>Technical skills</h2>
+    <div class="skills" id="sgrid"></div>
+  </div>
+</section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:48px}
+.edu{list-style:none;margin:0;padding:0}
+.edu li{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+.edu b{font-weight:600}.edu small{display:block;color:var(--mute);font-size:15px}
+.edu time{color:var(--red);font-weight:600;white-space:nowrap}
+.int{display:flex;flex-direction:column;gap:12px;margin:0;padding:0;list-style:none}
+.int li{padding:14px 18px;background:var(--soft);border-left:3px solid var(--blue)}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+</style>
+<section class="band" id="education">
+  <div class="wrap two">
+    <div>
+      <h2>Education</h2>
+      <ul class="edu">
+        <li><div><b>B.Sc. (First Class)</b><small>Satavahana University</small></div><time>2022</time></li>
+        <li><div><b>Diploma in Electrical &amp; Electronics Engineering</b><small>SBTET</small></div><time>2018</time></li>
+        <li><div><b>SSC (First Class)</b><small>Board of Secondary Education</small></div><time>2015</time></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Interests</h2>
+      <ul class="int"><li>AI &amp; machine learning</li><li>Writing</li><li>Teaching kids about science</li></ul>
+    </div>
+  </div>
+</section>
+
+<style>
+.contact{background:var(--ink);color:var(--bg)}
+.contact h2{color:var(--bg)}
+.contact p{max-width:60ch;opacity:.85;margin:0 0 28px}
+.cl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.ci{border:1px solid color-mix(in srgb,var(--bg) 25%,transparent);border-radius:6px;padding:18px 20px}
+.ci small{display:block;opacity:.7;font-size:14px;margin-bottom:4px}
+.ci a,.ci span{color:var(--bg);font-weight:600;overflow-wrap:anywhere;text-decoration:none}
+.ci a:hover{color:var(--red)}
+.copy{margin-top:10px;background:none;border:1px solid color-mix(in srgb,var(--bg) 40%,transparent);color:var(--bg);font:14px "Literata",serif;padding:8px 14px;min-height:40px;border-radius:4px;cursor:pointer}
+footer{padding:24px max(5vw,16px);font-size:14px;color:var(--mute);text-align:center}
+</style>
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <h2>Let's work together</h2>
+    <p>Open to data analyst, MIS and automation roles. If you have reports that take hours every week, I'd like to hear about them.</p>
+    <div class="cl">
+      <div class="ci"><small>Email</small><a href="mailto:dodderavikiran15@gmail.com">dodderavikiran15@gmail.com</a><br><button class="copy" data-c="dodderavikiran15@gmail.com">Copy email</button></div>
+      <div class="ci"><small>Phone</small><a href="tel:+918374066017">+91 83740 66017</a><br><button class="copy" data-c="+91 83740 66017">Copy number</button></div>
+      <div class="ci"><small>Location</small><span>Hyderabad, India</span></div>
+    </div>
+  </div>
+</section>
+<footer>© 2026 Ravi Kiran D</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>
+{
+/* ---------- helpers ---------- */
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const p2=n=>String(n).padStart(2,'0');
+const iso=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
+const dmy=d=>p2(d.getDate())+'-'+p2(d.getMonth()+1)+'-'+d.getFullYear();
+const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+const cr=n=>'₹'+(n/1e7).toFixed(2)+' Cr';
+const num=n=>Math.round(n).toLocaleString('en-IN');
+const sum=(a,f)=>a.reduce((s,x)=>s+(typeof f==='function'?f(x):x[f]),0);
+const copyText=async(btn,txt)=>{const o=btn.textContent;try{await navigator.clipboard.writeText(txt);btn.textContent='Copied'}catch(e){btn.textContent='Copy not allowed here'}setTimeout(()=>btn.textContent=o,1600)};
+function mulberry(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+
+/* ---------- skills + contact ---------- */
+const skills=[
+  ['Python & Streamlit',['Pandas','NumPy','openpyxl','Scheduled scripts','File & email automation','Streamlit apps']],
+  ['Advanced Excel & VBA',['Macros','Power Query','Pivot tables','XLOOKUP','Data validation','Excel dashboards']],
+  ['Power BI & Tableau',['DAX','Data modelling','Data blending','Drill-throughs','P&L, revenue & KPI dashboards']],
+  ['SQL',['Joins','Subqueries','Window functions','CTEs','Views','Triggers','Stored procedures','ETL & data cleaning']],
+  ['SAP & Salesforce',['Data extraction','Salesforce-to-SAP invoice integration','Consolidated finance reporting']],
+  ['Power Platform & Google Sheets',['Power Apps','Power Automate','QUERY','FILTER','IMPORTRANGE','UNIQUE','SPLIT']]
+];
+$('#sgrid').innerHTML=skills.map(([h,l])=>`<div class="sk"><h3>${esc(h)}</h3><div class="chips">${l.map(x=>`<span>${esc(x)}</span>`).join('')}</div></div>`).join('');
+$$('.copy').forEach(b=>b.addEventListener('click',()=>copyText(b,b.dataset.c)));
+
+/* ---------- projects ---------- */
+const projects=[
+  {k:'sf',t:'Salesforce → SAP invoicing',at:'EC Council',p:'Finance keyed invoices into SAP by hand every day.',b:'Billing records are pulled from Salesforce, validated, FX-converted and posted to SAP, with exceptions routed to finance.',r:'Daily manual entry replaced.',g:['Salesforce','SAP','Python']},
+  {k:'st',t:'Streamlit report cleaner',at:'EC Council',p:'Raw system extracts needed hours of cleanup before they were usable.',b:'A small app: drop in a raw file, pick the fixes, get a clean report back.',r:'Finance cleans its own files without waiting on MIS.',g:['Streamlit','Pandas']},
+  {k:'py',t:'Python merge & email',at:'Cotiviti · Eclat',p:'Branch files had to be merged and reconciled by hand every day.',b:'A scheduled script merges the files, removes duplicates, reconciles against the bank and emails the report.',r:'Hours of manual sorting removed.',g:['Python','Pandas','Scheduling']},
+  {k:'pq',t:'Power Query one-click refresh',at:'Eclat · Family Health Plan',p:'Daily, weekly and monthly reports were rebuilt by hand every cycle.',b:'Workbooks that pull, clean, merge and pivot the data with one Refresh All.',r:'60% less reporting time; 15+ hrs a week saved.',g:['Power Query','Excel','VBA']},
+  {k:'pa',t:'Power Apps work tracker',at:'Cotiviti',p:'The team tracked work in scattered manual sheets and chased updates.',b:'A Power App for tracking, with Power Automate flows for alerts and reminders.',r:'80% better workflow efficiency.',g:['Power Apps','Power Automate']},
+  {k:'bi',t:'Power BI dashboards',at:'All roles',p:'Managers had no single view of P&L, revenue, claims and team KPIs.',b:'P&L, revenue, spend, claims and KPI reports with DAX models fed by Power Query.',r:'Used by managers in monthly reviews.',g:['Power BI','DAX','Tableau']}
+];
+let tok=0;
+const ptabs=$('#ptabs'),pcase=$('#pcase'),pdemo=$('#pdemo');
+ptabs.innerHTML=projects.map((p,i)=>`<button role="tab" id="pt-${p.k}" aria-selected="false" data-i="${i}">${esc(p.t)}</button>`).join('');
+function showP(i){
+  tok++;const t=tok,p=projects[i];
+  $$('button',ptabs).forEach((b,j)=>b.setAttribute('aria-selected',j===i));
+  pcase.innerHTML=`<div><h3>${esc(p.t)}</h3><div class="at">${esc(p.at)}</div><div class="tg">${p.g.map(x=>`<span>${esc(x)}</span>`).join('')}</div></div><dl style="margin:0"><dt>Problem</dt><dd>${esc(p.p)}</dd></dl><dl style="margin:0"><dt>What I built</dt><dd>${esc(p.b)}</dd></dl><dl class="res" style="margin:0"><dt>Result</dt><dd>${esc(p.r)}</dd></dl>`;
+  pdemo.onclick=null;pdemo.onchange=null;pdemo.oninput=null;
+  try{DEM[p.k](pdemo,t)}catch(e){pdemo.innerHTML='<p class="muted">This demo could not start in this browser.</p>';console.error(e)}
+  try{localStorage.setItem('rk-proj',i)}catch(e){}
+}
+ptabs.addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b)showP(+b.dataset.i)});
+
+/* ---- 1. Salesforce → SAP ---- */
+const GST=/^\d{2}[A-Z]{5}\d{4}[A-Z][1-9A-Z]Z[0-9A-Z]$/;
+const FX={INR:1,USD:84.2,EUR:89.6};
+const SF0=[
+  {id:'OPP-10231',acct:'Northwind Systems',amt:184000,cur:'INR',gl:'400100',tax:'36AABCN1234F1Z5'},
+  {id:'OPP-10232',acct:'Bluepeak Learning',amt:2450,cur:'USD',gl:'400200',tax:'EIN 84-1234567'},
+  {id:'OPP-10233',acct:'Kaveri Infotech',amt:96500,cur:'INR',gl:'',tax:'29AAKCK5521M1Z2'},
+  {id:'OPP-10234',acct:'Helix Cyber Labs',amt:310000,cur:'INR',gl:'400100',tax:'27AAHCH9087Q1Z9'},
+  {id:'OPP-10234',acct:'Helix Cyber Labs',amt:310000,cur:'INR',gl:'400100',tax:'27AAHCH9087Q1Z9'},
+  {id:'OPP-10236',acct:'Orbit Academy',amt:1800,cur:'EUR',gl:'400300',tax:'DE811234567'},
+  {id:'OPP-10237',acct:'Sahyadri Networks',amt:72000,cur:'INR',gl:'400100',tax:'36ABC'},
+  {id:'OPP-10238',acct:'Coastal Health IT',amt:148500,cur:'INR',gl:'400200',tax:'33AACCC4410K1Z1'}
+];
+function dSf(el,t){
+  let recs,posted,doc,busy=false,steps;
+  const STN=['Extract from Salesforce','Validate records','Map fields & convert FX','Post to SAP','Email finance summary'];
+  const reset=()=>{recs=SF0.map(r=>({...r,st:'queued',err:[]}));posted=[];doc=94001200;steps=STN.map(()=>({s:'',d:''}))};
+  reset();
+  el.innerHTML=`<div class="ui"><div class="sfc">
+    <div class="pane"><div class="ph sf">Salesforce · Billing records ready to invoice</div><div class="scroll"><table class="t" id="sft"></table></div></div>
+    <ol class="steps" id="sfs" aria-label="Automation steps"></ol>
+    <div class="pane"><div class="ph sap">SAP · Customer invoices posted</div><div class="scroll"><table class="t" id="sapt"></table></div></div>
+  </div>
+  <div class="dctl"><button class="run" id="sfr">Run automation</button><button class="ghost" id="sfx">Reset demo</button><span class="muted" id="sfm">Sample records. FX rates: USD 84.2, EUR 89.6 (sample).</span></div>
+  <div id="sfe"></div></div>`;
+  const sft=$('#sft',el),sap=$('#sapt',el),sfs=$('#sfs',el),sfe=$('#sfe',el),msg=$('#sfm',el),btn=$('#sfr',el);
+  const SL={queued:'Queued',valid:'Valid',posted:'Posted',exception:'Exception'};
+  const rSf=()=>sft.innerHTML=`<thead><tr><th>Opp ID</th><th>Account</th><th class="n">Amount</th><th>GL</th><th>Tax ID</th><th>Status</th></tr></thead><tbody>${recs.map(r=>`<tr class="${r.st}"><td>${esc(r.id)}</td><td>${esc(r.acct)}</td><td class="n">${esc(r.cur)} ${r.amt.toLocaleString('en-IN')}</td><td>${r.gl?esc(r.gl):'<i class="miss">blank</i>'}</td><td class="mono">${esc(r.tax)}</td><td><span class="pill ${r.st}">${SL[r.st]}</span></td></tr>`).join('')}</tbody>`;
+  const rSap=(fresh)=>sap.innerHTML=`<thead><tr><th>Doc no.</th><th>Customer</th><th class="n">Amount (INR)</th><th>GL</th><th>Posted</th><th>Ref</th></tr></thead><tbody>${posted.length?posted.map((x,i)=>`<tr class="${fresh&&i===posted.length-1?'flash':''}"><td>${x.doc}</td><td>${esc(x.cust)}</td><td class="n">${inr(x.amt)}</td><td>${esc(x.gl)}</td><td>${x.date}</td><td>${esc(x.ref)}</td></tr>`).join(''):'<tr><td colspan="6" class="empty">No invoices posted yet. Press Run automation.</td></tr>'}</tbody>`;
+  const rSt=()=>sfs.innerHTML=steps.map((s,i)=>`<li class="${s.s}"><i>${s.s==='done'?'✓':i+1}</i><div>${STN[i]}<small>${esc(s.d)}</small></div></li>`).join('');
+  const rErr=()=>{const ex=recs.map((r,i)=>[r,i]).filter(([r])=>r.st==='exception');
+    sfe.innerHTML=ex.length?`<h4 class="exh">Exceptions sent to finance (${ex.length})</h4>${ex.map(([r,i])=>`<div class="ex"><div><b>${esc(r.id)}</b> · ${esc(r.acct)}<br><span>${r.err.map(esc).join(' · ')}</span></div><button class="ghost" data-fix="${i}">${r.err.some(e=>e.startsWith('Duplicate'))?'Remove duplicate':'Fix and re-queue'}</button></div>`).join('')}`:''};
+  const all=()=>{rSf();rSap();rSt();rErr()};
+  const set=(i,s,d='')=>{steps[i]={s,d};rSt()};
+  async function run(){
+    if(busy)return;busy=true;btn.disabled=true;steps=STN.map(()=>({s:'',d:''}));rSt();
+    const q=recs.filter(r=>r.st!=='posted');
+    set(0,'active');await sleep(700);if(t!==tok)return;
+    set(0,'done',`${q.length} record${q.length===1?'':'s'} pulled`);
+    set(1,'active');await sleep(700);if(t!==tok)return;
+    const seen=new Set(recs.filter(r=>r.st==='posted').map(r=>r.id));let bad=0;
+    q.forEach(r=>{const e=[];if(!r.gl)e.push('Missing GL code');if(r.cur==='INR'&&!GST.test(r.tax))e.push('Invalid GSTIN');if(!(r.amt>0))e.push('Amount must be above zero');if(seen.has(r.id))e.push('Duplicate of '+r.id);seen.add(r.id);r.err=e;r.st=e.length?'exception':'valid';if(e.length)bad++});
+    rSf();set(1,'done',`${q.length-bad} valid, ${bad} exception${bad===1?'':'s'}`);
+    set(2,'active');await sleep(700);if(t!==tok)return;
+    const ok=q.filter(r=>r.st==='valid');
+    set(2,'done',`${ok.length} mapped to SAP fields`);
+    set(3,'active');
+    for(const r of ok){await sleep(350);if(t!==tok)return;r.st='posted';posted.push({doc:++doc,cust:r.acct,amt:r.amt*(FX[r.cur]||1),gl:r.gl,date:dmy(new Date()),ref:r.id});rSf();rSap(true)}
+    set(3,'done',`${ok.length} invoice${ok.length===1?'':'s'} posted`);
+    set(4,'active');await sleep(600);if(t!==tok)return;
+    set(4,'done',bad?`Sent with ${bad} exception${bad===1?'':'s'} to review`:'All clear, summary sent');
+    rErr();msg.textContent=bad?'Fix the exceptions below, then run again to post them.':(recs.every(r=>r.st==='posted')?'Every record is in SAP. Reset to try again.':'Done.');
+    busy=false;btn.disabled=false;
+  }
+  el.onclick=e=>{
+    if(e.target.closest('#sfr'))run();
+    else if(e.target.closest('#sfx')){if(busy)return;reset();all();msg.textContent='Demo reset.'}
+    else{const f=e.target.closest('[data-fix]');if(!f||busy)return;const i=+f.dataset.fix,r=recs[i];
+      if(r.err.some(x=>x.startsWith('Duplicate'))){recs.splice(i,1);msg.textContent='Duplicate removed.'}
+      else{if(!r.gl)r.gl='400100';if(r.cur==='INR'&&!GST.test(r.tax))r.tax='36AABCS7788K1Z4';r.st='queued';r.err=[];msg.textContent=r.id+' fixed. Run the automation again to post it.'}
+      rSf();rErr()}
+  };
+  all();
+}
+
+/* ---- 2. Streamlit cleaner ---- */
+const MESSY=`Invoice No,Customer Name, Invoice Date ,Amount,Region
+INV-001,  northwind systems ,01/12/2026,"1,84,000",south
+INV-002,BLUEPEAK LEARNING,2026-12-01,206290,North
+INV-003,Kaveri   Infotech,02-12-2026,,South
+INV-002,BLUEPEAK LEARNING,2026-12-01,206290,North
+,,,,
+INV-005,helix cyber labs,2 Dec 2026,310000,West
+INV-006,Orbit Academy ,03/12/2026,161280,north
+INV-007,Sahyadri  Networks,2026/12/03,"72,000",South
+INV-008,Coastal Health IT,04.12.2026,148500, south
+INV-008,Coastal Health IT,04.12.2026,148500, south`;
+function parseCSV(txt){const out=[];let row=[],f='',q=false;for(let i=0;i<txt.length;i++){const c=txt[i];
+  if(q){if(c==='"'){if(txt[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
+  else if(c==='"')q=true;else if(c===','){row.push(f);f=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&txt[i+1]==='\n')i++;row.push(f);out.push(row);row=[];f=''}else f+=c}
+  if(f!==''||row.length){row.push(f);out.push(row)}return out}
+const toCSV=rows=>rows.map(r=>r.map(v=>/[",\n]/.test(v)?'"'+String(v).replace(/"/g,'""')+'"':v).join(',')).join('\n');
+const MO={jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12};
+function fixDate(s){let m,d,mo,y;
+  if(m=s.match(/^(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})$/))[,y,mo,d]=m;
+  else if(m=s.match(/^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{4})$/))[,d,mo,y]=m;
+  else if(m=s.match(/^(\d{1,2})\s+([A-Za-z]{3})[a-z]*,?\s+(\d{4})$/)){d=m[1];mo=MO[m[2].toLowerCase()];y=m[3]}
+  else return s;
+  mo=+mo;d=+d;if(!(mo>=1&&mo<=12&&d>=1&&d<=31))return s;return p2(d)+'-'+p2(mo)+'-'+y}
+const title=s=>s.toLowerCase().replace(/\b[a-z]/g,c=>c.toUpperCase());
+function dSt(el,t){
+  let raw=null,res=null,view='clean',name='';
+  el.innerHTML=`<div class="stw"><aside class="sts"><h4>Cleaning steps</h4>
+    <label class="ck"><input type="checkbox" data-o="trim" checked>Trim and collapse extra spaces</label>
+    <label class="ck"><input type="checkbox" data-o="case" checked>Proper-case names and regions</label>
+    <label class="ck"><input type="checkbox" data-o="date" checked>Standardise dates to DD-MM-YYYY</label>
+    <label class="ck"><input type="checkbox" data-o="amt" checked>Convert amounts to numbers</label>
+    <label class="ck"><input type="checkbox" data-o="fill" checked>Fill blank amounts with 0</label>
+    <label class="ck"><input type="checkbox" data-o="empty" checked>Drop empty rows</label>
+    <label class="ck"><input type="checkbox" data-o="dup" checked>Remove duplicate rows</label>
+    <p class="muted" style="margin:14px 0 0">Your file stays in your browser. Nothing is uploaded.</p>
+  </aside><div class="stm"><h3>Finance report cleaner</h3><div class="muted">Upload a raw CSV extract and get a clean report back.</div>
+    <label class="drop" id="drop"><b>Drag and drop a CSV file here, or browse</b><input type="file" accept=".csv,text/csv" id="stf"></label>
+    <button class="stb" id="sts">Use a sample messy file</button>
+    <div id="sto"></div></div></div>`;
+  const out=$('#sto',el),drop=$('#drop',el);
+  const opts=()=>Object.fromEntries($$('[data-o]',el).map(c=>[c.dataset.o,c.checked]));
+  function clean(){
+    if(!raw)return;const o=opts();const rows=raw.filter(r=>r.length>1||r[0]!=='');
+    const hdr0=rows[0]||[],body=rows.slice(1);
+    const hdr=hdr0.map(h=>o.trim?title(h.trim().replace(/\s+/g,' ')):h);
+    const isName=hdr.map(h=>/name|customer|region|city|branch|state|vendor/i.test(h)),isDate=hdr.map(h=>/date/i.test(h)),isAmt=hdr.map(h=>/amount|amt|total|value|price|revenue|cost/i.test(h));
+    let fixed=0,emp=0,dup=0;const seen=new Set(),outR=[];
+    body.forEach((r,ri)=>{
+      const c=hdr.map((_,j)=>{let v=r[j]??'',v0=v;
+        if(o.trim)v=v.trim().replace(/\s+/g,' ');
+        if(o.case&&isName[j]&&v)v=title(v);
+        if(o.date&&isDate[j]&&v)v=fixDate(v.trim());
+        if(o.amt&&isAmt[j]&&v){const n=v.replace(/[₹,\s]/g,'');if(n!==''&&!isNaN(n))v=String(+n)}
+        if(o.fill&&isAmt[j]&&v.trim()==='')v='0';
+        return{v,ch:v!==v0}});
+      if(o.empty&&c.every((x,j)=>(r[j]??'').trim()==='')){emp++;return}
+      const key=c.map(x=>x.v).join('\u0001');if(o.dup&&seen.has(key)){dup++;return}seen.add(key);
+      fixed+=c.filter(x=>x.ch).length;outR.push(c)});
+    res={hdr,rows:outR,stats:{in:body.length,out:outR.length,dup,emp,fixed}};render()}
+  function render(){
+    if(!res){out.innerHTML='';return}const s=res.stats;
+    const rows=view==='clean'?res.rows:raw.slice(1).map(r=>res.hdr.map((_,j)=>({v:r[j]??'',ch:false})));
+    out.innerHTML=`<div class="met"><div><small>Rows in</small><b>${s.in}</b></div><div><small>Rows out</small><b>${s.out}</b></div><div><small>Duplicates removed</small><b>${s.dup}</b></div><div><small>Empty rows dropped</small><b>${s.emp}</b></div><div><small>Cells fixed</small><b>${s.fixed}</b></div></div>
+    <div class="stt"><button data-v="clean" class="${view==='clean'?'on':''}">Clean report</button><button data-v="raw" class="${view==='raw'?'on':''}">Raw file</button></div>
+    <div class="scroll"><table class="t"><thead><tr>${(view==='clean'?res.hdr:raw[0]||[]).map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.slice(0,60).map(r=>`<tr>${r.map(c=>`<td class="${c.ch?'fx':''}">${esc(c.v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+    <p class="muted">${esc(name)}${rows.length>60?' · showing first 60 rows':''}${view==='clean'?' · green cells were fixed':''}</p>
+    <div class="dctl"><button class="stb p" id="stc">Copy clean CSV</button></div>`}
+  const load=(txt,n)=>{raw=parseCSV(txt.replace(/^﻿/,''));name=n;view='clean';clean()};
+  el.onclick=e=>{
+    if(e.target.closest('#sts'))load(MESSY,'sample_billing_extract.csv');
+    const v=e.target.closest('[data-v]');if(v){view=v.dataset.v;render()}
+    const c=e.target.closest('#stc');if(c&&res)copyText(c,toCSV([res.hdr,...res.rows.map(r=>r.map(x=>x.v))]));
+  };
+  el.onchange=e=>{if(e.target.matches('[data-o]'))clean();
+    if(e.target.id==='stf'&&e.target.files[0]){const f=e.target.files[0];f.text().then(x=>{if(t===tok)load(x,f.name)})}};
+  drop.addEventListener('dragover',e=>{e.preventDefault();drop.classList.add('over')});
+  drop.addEventListener('dragleave',()=>drop.classList.remove('over'));
+  drop.addEventListener('drop',e=>{e.preventDefault();drop.classList.remove('over');const f=e.dataTransfer.files[0];if(f)f.text().then(x=>{if(t===tok)load(x,f.name)})});
+}
+
+/* ---- 3. Python merge & email ---- */
+const BR=[{b:'Hyderabad',rows:412,dup:3,sys:1842500,bank:1842500},{b:'Bengaluru',rows:388,dup:0,sys:1710300,bank:1698300},{b:'Chennai',rows:276,dup:1,sys:1204800,bank:1204800},{b:'Mumbai',rows:451,dup:2,sys:2016900,bank:2016900},{b:'Pune',rows:198,dup:0,sys:861200,bank:864700}];
+const PYC=['import pandas as pd, glob, datetime as dt','from mailer import send_email   # our SMTP helper','',
+'files = glob.glob("inbox/collections_*.csv")','bank = pd.read_excel("inbox/bank_statement.xlsx")',
+'df = pd.concat(pd.read_csv(f).assign(branch=f[18:-4].title()) for f in files)',
+'df["amount"] = pd.to_numeric(df["amount"].astype(str).str.replace(",", ""))',
+'df = df.drop_duplicates("receipt_no")',
+'summary = df.groupby("branch").agg(rows=("receipt_no", "count"), system=("amount", "sum"))',
+'summary["bank"] = bank.set_index("branch")["amount"]',
+'summary["diff"] = summary["system"] - summary["bank"]',
+'summary.to_excel("out/daily_collections.xlsx")',
+'send_email("finance@company.com", f"Daily collections – {dt.date.today()}", "out/daily_collections.xlsx")'];
+const hl=l=>esc(l).replace(/(#.*)$/,'<span class="c">$1</span>').replace(/(f?&quot;.*?&quot;)/g,'<span class="s">$1</span>').replace(/^(import|from)\b/,'<span class="k">$1</span>');
+function nextRun(k){const n=new Date(),d=new Date(n);d.setHours(9,0,0,0);
+  if(k==='d'){if(d<=n)d.setDate(d.getDate()+1)}
+  else if(k==='w'){const add=(8-d.getDay())%7;d.setDate(d.getDate()+add);if(d<=n)d.setDate(d.getDate()+7)}
+  else{d.setDate(1);if(d<=n)d.setMonth(d.getMonth()+1)}
+  return d.toLocaleString('en-IN',{weekday:'short',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})}
+function dPy(el,t){
+  let busy=false;
+  el.innerHTML=`<div class="ui pyw"><div>
+    <div class="fl"><h4>inbox/ (today's files)</h4>${BR.map((b,i)=>`<label><input type="checkbox" data-b="${i}" checked><span class="mono">collections_${b.b.toLowerCase()}.csv</span></label>`).join('')}<label><input type="checkbox" checked disabled><span class="mono">bank_statement.xlsx</span></label></div>
+    <div class="fl" style="margin-top:12px"><h4>Schedule</h4><select id="pys"><option value="d">Every day at 9:00 AM</option><option value="w">Every Monday at 9:00 AM</option><option value="m">1st of every month at 9:00 AM</option></select><p class="muted" id="pyn" style="margin:8px 0 0"></p></div>
+    <div class="dctl"><button class="run" id="pyr">Run script now</button></div>
+  </div><div>
+    <div class="code" id="pyc">${PYC.map(l=>`<div>${hl(l)||' '}</div>`).join('')}</div>
+    <div class="con" id="pyo" aria-live="polite">$ python daily_collections.py</div>
+    <div id="pyx"></div>
+  </div></div>`;
+  const con=$('#pyo',el),code=$$('#pyc div',el),outx=$('#pyx',el);
+  const sched=()=>$('#pyn',el).textContent='Next run: '+nextRun($('#pys',el).value);sched();
+  async function run(){
+    if(busy)return;busy=true;$('#pyr',el).disabled=true;outx.innerHTML='';
+    const sel=BR.filter((_,i)=>$(`[data-b="${i}"]`,el).checked);
+    if(!sel.length){con.textContent='$ python daily_collections.py\nNo collection files selected. Nothing to do.';busy=false;$('#pyr',el).disabled=false;return}
+    const rows=sum(sel,'rows'),dups=sum(sel,'dup'),mm=sel.filter(b=>b.sys!==b.bank);
+    const say={3:`Found ${sel.length} collection file${sel.length>1?'s':''} in inbox/`,4:'Loaded bank statement (5 branches)',5:`Merged ${num(rows)} rows`,6:'Amount column converted to numbers',7:`Removed ${dups} duplicate receipt${dups===1?'':'s'}`,8:`Grouped into ${sel.length} branch${sel.length>1?'es':''}`,10:mm.length?`${mm.length} branch${mm.length>1?'es':''} don't match the bank: ${mm.map(b=>b.b).join(', ')}`:'All branches match the bank',11:'Saved out/daily_collections.xlsx',12:'Email sent to finance@company.com'};
+    con.textContent='$ python daily_collections.py';
+    for(let i=0;i<PYC.length;i++){if(t!==tok)return;code.forEach((c,j)=>c.classList.toggle('on',i===j));if(say[i]){con.textContent+='\n'+say[i]}await sleep(PYC[i]?380:60)}
+    code.forEach(c=>c.classList.remove('on'));con.textContent+='\nFinished in 2.4s';
+    const tbl=`<table class="t" style="margin-top:8px"><thead><tr><th>Branch</th><th class="n">Receipts</th><th class="n">System</th><th class="n">Bank</th><th class="n">Difference</th></tr></thead><tbody>${sel.map(b=>`<tr><td>${b.b}</td><td class="n">${num(b.rows-b.dup)}</td><td class="n">${inr(b.sys)}</td><td class="n">${inr(b.bank)}</td><td class="n ${b.sys!==b.bank?'bad':''}">${b.sys===b.bank?'—':inr(b.sys-b.bank)}</td></tr>`).join('')}</tbody></table>`;
+    outx.innerHTML=`<div class="mail"><div class="mh"><div><b>To</b>finance@company.com</div><div><b>Subject</b>Daily collections – ${dmy(new Date())}</div></div><div class="mb">Hi team,<br>Today's collections are attached. ${mm.length?`<span class="bad">${mm.length} branch${mm.length>1?'es need':' needs'} a look</span> because the system total doesn't match the bank.`:'All branches match the bank.'}<div class="scroll">${tbl}</div><span class="att"><i></i>daily_collections.xlsx</span></div></div><p class="muted">Sample branch data. Reconciliation figures are made up for this demo.</p>`;
+    busy=false;$('#pyr',el).disabled=false}
+  el.onclick=e=>{if(e.target.closest('#pyr'))run()};
+  el.onchange=e=>{if(e.target.id==='pys')sched()};
+}
+
+/* ---- 4. Power Query refresh ---- */
+const PQS=[['Source','= Excel.Workbook(File.Contents("\\\\finance\\extracts\\sap_billing.xlsx"), true)'],['Promoted Headers','= Table.PromoteHeaders(Source, [PromoteAllScalars=true])'],['Changed Type','= Table.TransformColumnTypes(#"Promoted Headers", {{"Posting Date", type date}, {"Amount", Currency.Type}})'],['Removed Duplicates','= Table.Distinct(#"Changed Type", {"Invoice No"})'],['Merged Queries','= Table.NestedJoin(#"Removed Duplicates", {"Account ID"}, SF_Accounts, {"Account ID"}, "SF", JoinKind.LeftOuter)'],['Expanded SF','= Table.ExpandTableColumn(#"Merged Queries", "SF", {"Region"})'],['Filtered Rows','= Table.SelectRows(#"Expanded SF", each [Status] = "Posted")'],['Grouped Rows','= Table.Group(#"Filtered Rows", {"Region", "Month"}, {{"Amount", each List.Sum([Amount]) / 100000, type number}})'],['Pivoted Column','= Table.Pivot(#"Grouped Rows", List.Distinct(#"Grouped Rows"[Month]), "Month", "Amount", List.Sum)']];
+function dPq(el,t){
+  let cols=['Sep','Oct','Nov'],rows=[['South',41.2,43.8,45.1],['North',33.5,34.9,36.2],['West',28.7,30.1,29.8],['East',19.4,20.2,21.7]];
+  const NEXT=[['Dec',[47.9,37.4,31.6,22.5]],['Jan',[49.3,38.8,32.9,23.1]],['Feb',[50.6,39.5,33.4,24.0]]];
+  let sel=PQS.length-1,done=PQS.map(()=>true),busy=false,last=null,flashCol=-1,loaded=11842,status='Ready';
+  el.innerHTML=`<div class="ui xl"><div class="xr"><span>File</span><span>Home</span><span>Insert</span><span class="on">Data</span><span>View</span></div>
+    <div class="xrib"><button id="pqr" title="Refresh All"><svg viewBox="0 0 24 24" fill="none" stroke="#217346" stroke-width="2"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg>Refresh All</button>
+    <button tabindex="-1" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6"/></svg>Get Data</button>
+    <button tabindex="-1" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 9h18M9 9v11"/></svg>Queries &amp; Connections</button>
+    <span class="muted" style="margin-left:auto">Click Refresh All: new month's data flows through every step</span></div>
+    <div class="xb"><div class="grid2" id="pqg"></div><div class="qs"><h4>Query settings · Collections</h4><div class="muted" style="margin-bottom:6px">Applied steps</div><ol id="pql"></ol><div class="muted" style="margin-bottom:4px">M code for the selected step</div><div class="mcode" id="pqm"></div></div></div>
+    <div class="xs"><span id="pqs"></span><span id="pqt"></span></div></div><p class="muted">Sample figures in ₹ lakh. The real workbook pulls live SAP and Salesforce extracts.</p>`;
+  const g=$('#pqg',el),l=$('#pql',el),m=$('#pqm',el),s=$('#pqs',el),tt=$('#pqt',el);
+  const L='ABCDEFGH';
+  function rG(){const n=cols.length+2,tot=cols.map((_,j)=>sum(rows,r=>r[j+1]));
+    g.innerHTML=`<table class="xg"><thead><tr><th></th>${[...Array(n)].map((_,i)=>`<th>${L[i]}</th>`).join('')}</tr></thead><tbody>
+    <tr><th>1</th><td class="h" colspan="${n}">Collections by region (₹ lakh)</td></tr>
+    <tr><th>2</th><td class="h">Region</td>${cols.map((c,j)=>`<td class="h n ${j===flashCol?'flash':''}">${c}</td>`).join('')}<td class="h n">Grand total</td></tr>
+    ${rows.map((r,i)=>`<tr><th>${i+3}</th><td>${r[0]}</td>${r.slice(1).map((v,j)=>`<td class="n ${j===flashCol?'flash':''}">${v.toFixed(1)}</td>`).join('')}<td class="n tot">${sum(r.slice(1),x=>x).toFixed(1)}</td></tr>`).join('')}
+    <tr><th>${rows.length+3}</th><td class="tot">Grand total</td>${tot.map((v,j)=>`<td class="n tot ${j===flashCol?'flash':''}">${v.toFixed(1)}</td>`).join('')}<td class="n tot">${sum(tot,x=>x).toFixed(1)}</td></tr></tbody></table>`}
+  const rL=()=>{l.innerHTML=PQS.map((p,i)=>`<li class="${done[i]?'ok':''}"><button data-s="${i}" class="${i===sel?'sel':''}"><i></i>${p[0]}</button></li>`).join('');m.textContent=PQS[sel][1]};
+  const rS=()=>{s.textContent=status;tt.textContent=`Rows loaded: ${num(loaded)} · Last refreshed: ${last?last.toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}):'—'}`};
+  async function refresh(){if(busy)return;busy=true;$('#pqr',el).disabled=true;done=PQS.map(()=>false);flashCol=-1;
+    for(let i=0;i<PQS.length;i++){if(t!==tok)return;sel=i;status=`Refreshing… step ${i+1} of ${PQS.length}: ${PQS[i][0]}`;rL();rS();await sleep(330);done[i]=true;rL()}
+    const nx=NEXT.shift();
+    if(nx){cols.push(nx[0]);rows.forEach((r,i)=>r.push(nx[1][i]));if(cols.length>4){cols.shift();rows.forEach(r=>r.splice(1,1))}flashCol=cols.length-1;loaded+=1400+Math.round(Math.random()*300)}
+    else{status='Already up to date';flashCol=-1}
+    last=new Date();status=nx?`Ready · ${nx[0]} data added`:'Ready · no new data';rG();rL();rS();busy=false;$('#pqr',el).disabled=false}
+  el.onclick=e=>{if(e.target.closest('#pqr'))refresh();const b=e.target.closest('[data-s]');if(b&&!busy){sel=+b.dataset.s;rL()}};
+  rG();rL();rS();
+}
+
+/* ---- 5. Power Apps tracker ---- */
+function dPa(el,t){
+  const KEY='rk-tracker-v1',OWN=['Ravi','Priya','Arjun','Meena'];
+  const off=n=>{const x=new Date();x.setDate(x.getDate()+n);return iso(x)};
+  const seed=()=>({nid:6,log:[],tasks:[{id:1,t:'Month-end revenue reconciliation',o:'Priya',d:off(3),s:'In progress'},{id:2,t:'Update P&L dashboard for monthly review',o:'Ravi',d:off(-1),s:'Open'},{id:3,t:'Fix GL mapping for EMEA invoices',o:'Arjun',d:off(1),s:'Open'},{id:4,t:'Send weekly spend report',o:'Ravi',d:off(-2),s:'Done'},{id:5,t:'Review SAP posting exceptions',o:'Meena',d:off(0),s:'In progress'}]});
+  let db=null;try{db=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+  if(!db||!Array.isArray(db.tasks))db=seed();
+  const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}};
+  let fl='All',scr='list',fresh=false;
+  const td=iso(new Date()),od=x=>x.s!=='Done'&&x.d<td;
+  const fd=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('en-IN',{day:'numeric',month:'short'})};
+  const log=(f,x)=>{db.log.unshift({at:new Date().toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'}),f,x});db.log=db.log.slice(0,40);fresh=true;save()};
+  const NX={'Open':'In progress','In progress':'Done','Done':'Open'};
+  function render(){
+    const list=db.tasks.filter(x=>fl==='All'||(fl==='Overdue'?od(x):x.s===fl));
+    const phone=scr==='list'?`<div class="pah"><b>Work tracker</b><button data-a="new">+ New</button></div>
+      <div class="paf">${['All','Open','In progress','Done','Overdue'].map(f=>`<button data-f="${f}" class="${fl===f?'on':''}">${f}${f==='Overdue'?` (${db.tasks.filter(od).length})`:''}</button>`).join('')}</div>
+      <div class="pal">${list.length?list.map(x=>`<button class="it" data-id="${x.id}" title="Tap to move to ${NX[x.s]}"><b>${esc(x.t)}</b><span class="st ${x.s.replace(' ','')}">${x.s}</span><small>${esc(x.o)} · due ${fd(x.d)}${od(x)?' · <span class="od">Overdue</span>':''}</small></button>`).join(''):'<p class="muted" style="padding:16px">Nothing here.</p>'}</div>
+      <div class="muted" style="padding:8px 14px;border-top:1px solid var(--line)">Tap an item to move it to the next status</div>`
+      :`<div class="pah"><b>New item</b></div><form class="paform" id="paf"><label>Task<input name="t" required maxlength="80" placeholder="e.g. Refresh revenue report"></label><label>Owner<select name="o">${OWN.map(o=>`<option>${o}</option>`).join('')}</select></label><label>Due date<input type="date" name="d" required value="${off(2)}"></label><div class="pab"><button type="button" data-a="cancel">Cancel</button><button class="go" type="submit">Save</button></div></form>`;
+    el.innerHTML=`<div class="ui paw"><div class="phone">${phone}</div><div class="flows"><h4>Power Automate flows</h4>
+      <div class="fc"><div><b><span class="dot"></span>When an item is marked Done</b><small>Email the owner's manager with the update</small></div></div>
+      <div class="fc"><div><b><span class="dot"></span>When a new item is created</b><small>Post a Teams message to the owner</small></div></div>
+      <div class="fc"><div><b><span class="dot"></span>Every weekday at 9:00 AM</b><small>Remind owners of overdue items</small></div><button class="ghost" data-a="remind">Run now</button></div>
+      <h4 style="margin-top:16px">Run history</h4><ul class="lg">${db.log.length?db.log.map((x,i)=>`<li class="${i===0&&fresh?'new':''}"><span>${esc(x.at)}</span><b>${esc(x.f)}</b> — ${esc(x.x)}</li>`).join(''):'<li class="muted">No runs yet. Change an item\'s status or add one.</li>'}</ul>
+      <div class="dctl"><button class="ghost" data-a="reset">Reset sample data</button><span class="muted">Your changes are saved in this browser.</span></div></div></div>`;
+    fresh=false;
+    const f=$('#paf',el);if(f)f.onsubmit=e=>{e.preventDefault();const d=new FormData(f);const x={id:db.nid++,t:String(d.get('t')).trim(),o:String(d.get('o')),d:String(d.get('d')),s:'Open'};if(!x.t)return;db.tasks.unshift(x);log('New item','Teams message sent to '+x.o+': "'+x.t+'"');scr='list';fl='All';render()};
+  }
+  el.onclick=e=>{
+    const a=e.target.closest('[data-a]'),f=e.target.closest('[data-f]'),it=e.target.closest('[data-id]');
+    if(f){fl=f.dataset.f;render()}
+    else if(it){const x=db.tasks.find(z=>z.id===+it.dataset.id);if(!x)return;x.s=NX[x.s];if(x.s==='Done')log('Marked Done','Email sent to '+x.o+'\'s manager: "'+x.t+'" is complete');else save();render()}
+    else if(a){const k=a.dataset.a;
+      if(k==='new'){scr='form';render();setTimeout(()=>$('#paf input',el)?.focus(),0)}
+      else if(k==='cancel'){scr='list';render()}
+      else if(k==='remind'){const o=db.tasks.filter(od);if(!o.length)log('9 AM reminder','No overdue items, no emails sent');else o.slice().reverse().forEach(x=>log('9 AM reminder','Reminder emailed to '+x.o+': "'+x.t+'" was due '+fd(x.d)));render()}
+      else if(k==='reset'){db=seed();save();scr='list';fl='All';render()}}
+  };
+  render();
+}
+const DEM={sf:dSf,st:dSt,py:dPy,pq:dPq,pa:dPa,bi:el=>{el.innerHTML=`<div class="bil"><p style="margin:0;max-width:60ch">The Power BI report has its own section with three pages, slicers, drill-down from quarters to months, and click-to-filter on every visual.</p><a class="btn pri" href="#dashboards">Open the dashboards</a></div>`}};
+let p0=0;try{p0=+localStorage.getItem('rk-proj')||0}catch(e){}
+showP(p0>=0&&p0<projects.length?p0:0);
+
+/* ================= Power BI report ================= */
+const R=mulberry(7);
+const MON=['Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec','Jan','Feb','Mar'],QN=['Q1','Q2','Q3','Q4'],qOf=m=>Math.floor(m/3);
+const REG=['India','Americas','EMEA','APAC'],RB=[3.2,2.4,1.9,1.3];
+const PRD=['Certifications','Training','Exams','Enterprise'],PS=[.38,.27,.2,.15];
+const SEA=[.92,.95,1,.97,1.02,1.05,1.08,1.04,1.12,1,1.06,1.18];
+const EXC=['Salaries','Marketing','Operations','Software','Travel'],EW=[.46,.22,.14,.1,.08],CRT=[.62,.66,.68,.7];
+const AUTO=[0,0,0,.15,.35,.55,.7,.8,.86,.9,.92,.94],DTB=[3.6,3.5,3.4,3,2.5,2,1.7,1.5,1.4,1.3,1.2,1.2];
+const AGE=['0–30 days','31–60 days','61–90 days','90+ days'];
+const FIN=[];
+for(let m=0;m<12;m++)for(let r=0;r<4;r++)for(let p=0;p<4;p++){
+  const rev=RB[r]*PS[p]*SEA[m]*(1+.012*m)*(.9+.2*R())*1e7,cost=rev*CRT[r]*(.94+.12*R());
+  let c=EW.map(w=>w*(.85+.3*R()));const cs=sum(c,x=>x);c=c.map(x=>x/cs*cost);
+  const inv=Math.round(rev/45000*(.9+.2*R())),od=rev*.11*(1-.35*AUTO[m])*(.8+.4*R());
+  let ag=[.5,.25,.15,.1].map(w=>w*(.8+.4*R()));const as=sum(ag,x=>x);ag=ag.map(x=>x/as*od);
+  FIN.push({m,r,p,rev,cost,cats:c,inv,auto:Math.round(inv*AUTO[m]),od,ag,dtb:DTB[m]*(.9+.2*R())})}
+const CUS=[['Northwind Systems',0,.18],['Kaveri Infotech',0,.14],['Helix Cyber Labs',0,.11],['Bluepeak Learning',1,.2],['Summit Ridge Corp',1,.13],['Orbit Academy',2,.19],['Nordlicht Training',2,.12],['Harbor Data AG',2,.1],['Sakura Secure KK',3,.22],['Coral Bay Tech',3,.15]].map(c=>({n:c[0],r:c[1],w:c[2],o:.6+.8*R()}));
+const PAY=['Commercial','Medicare','Medicaid','Self-pay'],PB=[620,410,330,90],TEAM=['Team A','Team B','Team C','Team D'],TB=[1.1,1,.95,.85];
+const SR=['Missing documents','Pre-authorisation','Coding review','Payer hold'],SRW=[[.34,.3,.2,.16],[.4,.28,.18,.14],[.36,.22,.2,.22],[.5,.1,.15,.25]];
+const CLM=[];
+for(let m=0;m<12;m++)for(let y=0;y<4;y++)for(let t=0;t<4;t++){
+  const rec=Math.round(PB[y]*TB[t]*SEA[m]*(.9+.2*R())),rate=Math.min(.995,.9+.07*m/11+(R()-.5)*.03),proc=Math.round(rec*rate),pend=Math.round((rec-proc)*.45+rec*.01);
+  CLM.push({m,y,t,rec,proc,pend,val:Math.round(rec*.97),paid:Math.round(proc*.93),sla:Math.round(proc*Math.min(.99,.86+.1*m/11-(t===3?.05:0)+(R()-.5)*.02)),tat:(3.4-1.1*m/11)*(.9+.2*R())*(t===3?1.15:1),fp:Math.min(.97,.8+.11*m/11+(R()-.5)*.03),sr:SRW[y].map(w=>pend*w)})}
+
+const S={pg:0,ms:new Set(),rg:new Set(),pr:new Set(),py:new Set(),tm:new Set(),gran:'M',sort:{k:'b',d:-1}};
+const DIM={ms:'m',rg:'r',pr:'p',py:'y',tm:'t'};
+const filt=(rows,skip,ms)=>rows.filter(x=>{for(const k in DIM){if(k===skip)continue;const f=DIM[k];if(!(f in x))continue;const st=(k==='ms'&&ms)?ms:S[k];if(st.size&&!st.has(x[f]))return false}return true});
+const SEL=()=>S.ms.size?[...S.ms].sort((a,b)=>a-b):[...Array(12).keys()];
+function prevMs(){const s=SEL();if(s.length===12)return null;if(!s.every((v,i)=>!i||v===s[i-1]+1))return null;const st=s[0]-s.length;if(st<0)return null;return new Set(s.map((_,i)=>st+i))}
+const keys=()=>S.gran==='Q'?QN:MON,kOf=m=>S.gran==='Q'?qOf(m):m;
+const isK=i=>!S.ms.size||(S.gran==='Q'?[0,1,2].some(j=>S.ms.has(i*3+j)):S.ms.has(i));
+const ser=(rows,f)=>{const a=Array(keys().length).fill(0);rows.forEach(x=>a[kOf(x.m)]+=typeof f==='function'?f(x):x[f]);return a};
+const by=(rows,k,n,f)=>{const a=Array(n).fill(0);rows.forEach(x=>a[x[k]]+=typeof f==='function'?f(x):x[f]);return a};
+const later=()=>setTimeout(draw,0);
+const one=(k,v)=>{if(S[k].size===1&&S[k].has(v))S[k].clear();else S[k]=new Set([v]);later()};
+
+/* colours resolved from CSS so dark mode works */
+const probe=document.createElement('i');probe.style.display='none';document.body.append(probe);
+const cv=v=>{probe.style.color=`var(${v})`;return getComputedStyle(probe).color};
+const al=(c,a)=>{const n=(c.match(/[\d.]+/g)||[0,0,0]).slice(0,3);return `rgba(${n.join(',')},${a})`};
+let C={};
+const charts=[];
+const mk=(id,cfg)=>{const el=document.getElementById(id);if(!el)return;if(typeof Chart==='undefined'){el.parentElement.innerHTML='<div class="nolib">Chart library could not load. Check your connection.</div>';return}charts.push(new Chart(el,cfg))};
+const opt=o=>({responsive:true,maintainAspectRatio:false,animation:{duration:300},indexAxis:o.ix||'x',interaction:o.int||{mode:'nearest',intersect:true},
+  onClick:o.click?(e,els)=>{if(els.length)o.click(els[0].index)}:undefined,
+  onHover:(e,els)=>{if(e.native&&e.native.target)e.native.target.style.cursor=o.click&&els.length?'pointer':'default'},
+  plugins:{legend:{display:o.leg!==false,position:'bottom',labels:{boxWidth:10,boxHeight:10,padding:12}},tooltip:{callbacks:o.tt||{}}},scales:o.sc});
+const tickCr=v=>'₹'+(v/1e7).toFixed(v>=1e8?0:1)+' Cr';
+
+function spark(vals,col){const mx=Math.max(...vals),mn=Math.min(...vals),rg=mx-mn||1,n=vals.length;
+  const pts=vals.map((v,i)=>`${(i/(n-1)*120).toFixed(1)},${(26-(v-mn)/rg*22).toFixed(1)}`).join(' ');
+  const s=SEL(),x0=s[0]/(n-1)*120,x1=s[s.length-1]/(n-1)*120;
+  return `<svg viewBox="0 0 120 28" preserveAspectRatio="none" aria-hidden="true">${S.ms.size?`<rect x="${Math.max(0,x0-3)}" y="0" width="${Math.max(6,x1-x0+6)}" height="28" fill="${al(C.c1,.12)}"/>`:''}<polyline points="${pts}" fill="none" stroke="${col||C.c1}" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>`}
+function kpi(l,v,d,up,sp,pts){
+  let dl;if(d==null||!isFinite(d))dl=`<em class="mu">${S.ms.size?'No prior period':'Full year'}</em>`;
+  else{const good=(d>=0)===up;dl=`<em class="${Math.abs(d)<1e-9?'mu':good?'gd':'bd'}">${d>=0?'▲':'▼'} ${pts?Math.abs(d*100).toFixed(1)+' pts':Math.abs(d*100).toFixed(1)+'%'} <span>vs prior period</span></em>`}
+  return `<div class="kp"><small>${l}</small><strong>${v}</strong>${dl}${spark(sp)}</div>`}
+const dlt=(rows,f)=>{const pm=prevMs();if(!pm)return null;const a=f(filt(rows)),b=f(filt(rows,null,pm));return b?a/b-1:null};
+const dpt=(rows,f)=>{const pm=prevMs();if(!pm)return null;return f(filt(rows))-f(filt(rows,null,pm))};
+const vis=(cls,title,sub,body)=>`<div class="vis ${cls}"><div class="vh"><h4>${title}</h4>${sub||''}</div>${body}</div>`;
+const canv=(id,tall)=>`<div class="cv ${tall?'tall':''}"><canvas id="${id}" role="img" aria-label="chart"></canvas></div>`;
+const granSeg=`<div class="seg" role="group" aria-label="Drill level"><button data-g="Q" class="${S.gran==='Q'?'on':''}">Quarter</button><button data-g="M" class="${S.gran==='M'?'on':''}">Month</button></div>`;
+const hint=t=>`<small>${t}</small>`;
+const clickK=i=>{if(S.gran==='Q'){S.ms=new Set([i*3,i*3+1,i*3+2]);S.gran='M';later()}else one('ms',i)};
+
+const PAGES=[
+ {n:'Finance P&L',sl:[['Region','rg',REG],['Product','pr',PRD]],
+  html(){
+   const all=filt(FIN),rev=sum(all,'rev'),cost=sum(all,'cost'),np=rev-cost,mo=filt(FIN,'ms');
+   const sp=f=>by(mo,'m',12,f);const mg=r=>{const a=sum(r,'rev');return a?(a-sum(r,'cost'))/a:0};
+   return `<div class="kps">${kpi('Revenue',cr(rev),dlt(FIN,r=>sum(r,'rev')),true,sp('rev'))}${kpi('Expenses',cr(cost),dlt(FIN,r=>sum(r,'cost')),false,sp('cost'))}${kpi('Net profit',cr(np),dlt(FIN,r=>sum(r,'rev')-sum(r,'cost')),true,sp(x=>x.rev-x.cost))}${kpi('Net margin',(rev?np/rev*100:0).toFixed(1)+'%',dpt(FIN,mg),true,by(mo,'m',12,'rev').map((v,i)=>{const c=sum(mo.filter(x=>x.m===i),'cost');return v?(v-c)/v:0}),true)}</div>`
+    +vis('s8','Revenue, expenses and margin',`<div class="sg">${hint(S.gran==='Q'?'Click a quarter to drill into its months':'Click a month to filter the page')}${granSeg}</div>`,canv('c1',true))
+    +vis('s4','Revenue by product',hint('Click a slice'),canv('c2',true))
+    +vis('s5','Net profit by region',hint('Click a bar'),canv('c3'))
+    +vis('s7','Revenue to net profit',hint('Where the money goes'),canv('c4'))
+    +vis('s12','Revenue by region and quarter (₹ Cr)',`<div class="sg">${hint('Click a row to filter')}<button class="cpy" data-copy="mx">Copy as CSV</button></div>`,mxTable())},
+  charts(){
+   const mo=filt(FIN,'ms'),rv=ser(mo,'rev'),cs=ser(mo,'cost'),mg=rv.map((v,i)=>v?(v-cs[i])/v*100:0);
+   mk('c1',{type:'bar',data:{labels:keys(),datasets:[{type:'line',label:'Net margin %',data:mg,borderColor:C.c2,backgroundColor:C.c2,pointRadius:mg.map((_,i)=>isK(i)?3:1.5),tension:.3,yAxisID:'y1',order:0},{label:'Revenue',data:rv,backgroundColor:rv.map((_,i)=>isK(i)?C.c1:al(C.c1,.25)),yAxisID:'y',order:1,borderRadius:2},{label:'Expenses',data:cs,backgroundColor:cs.map((_,i)=>isK(i)?C.c4:al(C.c4,.25)),yAxisID:'y',order:2,borderRadius:2}]},
+     options:opt({int:{mode:'index',intersect:false},click:clickK,sc:{y:{ticks:{callback:tickCr}},y1:{position:'right',grid:{drawOnChartArea:false},ticks:{callback:v=>v.toFixed(0)+'%'}}},tt:{label:c=>c.dataset.yAxisID==='y1'?` Net margin: ${c.raw.toFixed(1)}%`:` ${c.dataset.label}: ${cr(c.raw)}`}})});
+   const pr=by(filt(FIN,'pr'),'p',4,'rev'),pc=[C.c1,C.c4,C.c3,C.c2];
+   mk('c2',{type:'doughnut',data:{labels:PRD,datasets:[{data:pr,backgroundColor:pc.map((c,i)=>!S.pr.size||S.pr.has(i)?c:al(c,.2)),borderColor:C.bg,borderWidth:2}]},options:{...opt({click:i=>one('pr',i),tt:{label:c=>` ${c.label}: ${cr(c.raw)} (${(c.raw/sum(pr,x=>x)*100).toFixed(1)}%)`}}),cutout:'62%'}});
+   const rr=filt(FIN,'rg'),pf=by(rr,'r',4,x=>x.rev-x.cost);
+   mk('c3',{type:'bar',data:{labels:REG,datasets:[{label:'Net profit',data:pf,backgroundColor:pf.map((_,i)=>!S.rg.size||S.rg.has(i)?C.c1:al(C.c1,.2)),borderRadius:2}]},options:opt({ix:'y',leg:false,click:i=>one('rg',i),sc:{x:{ticks:{callback:tickCr}}},tt:{label:c=>' Net profit: '+cr(c.raw)}})});
+   const all=filt(FIN),rev=sum(all,'rev'),cats=EXC.map((_,k)=>sum(all,x=>x.cats[k]));let run=rev;const wf=[[0,rev]];cats.forEach(c=>{wf.push([run-c,run]);run-=c});wf.push([0,run]);
+   mk('c4',{type:'bar',data:{labels:['Revenue',...EXC,'Net profit'],datasets:[{label:'Amount',data:wf,backgroundColor:wf.map((_,i)=>i===0?C.c1:i===wf.length-1?C.good:C.c2),borderRadius:2}]},options:opt({leg:false,sc:{y:{ticks:{callback:tickCr}}},tt:{label:c=>' '+cr(Math.abs(c.raw[1]-c.raw[0]))}})});
+  }},
+ {n:'Revenue & billing',sl:[['Region','rg',REG]],
+  html(){
+   const all=filt(FIN),mo=filt(FIN,'ms'),inv=sum(all,'inv'),au=sum(all,'auto'),sp=f=>by(mo,'m',12,f);
+   const ap=r=>{const i=sum(r,'inv');return i?sum(r,'auto')/i:0},db=r=>{const i=sum(r,'inv');return i?sum(r,x=>x.dtb*x.inv)/i:0};
+   return `<div class="kps">${kpi('Billed',cr(sum(all,'rev')),dlt(FIN,r=>sum(r,'rev')),true,sp('rev'))}${kpi('Invoices raised',num(inv),dlt(FIN,r=>sum(r,'inv')),true,sp('inv'))}${kpi('Auto-posted to SAP',(inv?au/inv*100:0).toFixed(1)+'%',dpt(FIN,ap),true,sp('auto'),true)}${kpi('Avg days to bill',db(all).toFixed(1),dlt(FIN,db),false,by(mo,'m',12,x=>x.dtb*x.inv).map((v,i)=>{const n=sum(mo.filter(x=>x.m===i),'inv');return n?v/n:0}))}${kpi('Overdue',cr(sum(all,'od')),dlt(FIN,r=>sum(r,'od')),false,sp('od'))}</div>`
+    +vis('s8','Invoices posted: automated vs manual',`<div class="sg">${hint('Line = average days to bill')}${granSeg}</div>`,canv('c1',true))
+    +vis('s4','Billed by region',hint('Click a slice'),canv('c2',true))
+    +vis('s5','Overdue by age',hint('Receivables still open'),canv('c3'))
+    +vis('s7','Top customers',hint('Click a column to sort'),custTable())},
+  charts(){
+   const mo=filt(FIN,'ms'),a=ser(mo,'auto'),mn=ser(mo,x=>x.inv-x.auto),inv=ser(mo,'inv'),d=ser(mo,x=>x.dtb*x.inv).map((v,i)=>inv[i]?v/inv[i]:0);
+   mk('c1',{type:'bar',data:{labels:keys(),datasets:[{type:'line',label:'Avg days to bill',data:d,borderColor:C.c2,backgroundColor:C.c2,yAxisID:'y1',tension:.3,pointRadius:3,order:0},{label:'Auto-posted',data:a,backgroundColor:a.map((_,i)=>isK(i)?C.c1:al(C.c1,.25)),stack:'s',order:1},{label:'Manual',data:mn,backgroundColor:mn.map((_,i)=>isK(i)?C.c5:al(C.c5,.25)),stack:'s',order:2}]},
+     options:opt({int:{mode:'index',intersect:false},click:clickK,sc:{x:{stacked:true},y:{stacked:true,ticks:{callback:v=>num(v)}},y1:{position:'right',grid:{drawOnChartArea:false},ticks:{callback:v=>v+' d'}}},tt:{label:c=>c.dataset.yAxisID==='y1'?` Avg days to bill: ${c.raw.toFixed(1)}`:` ${c.dataset.label}: ${num(c.raw)}`}})});
+   const rg=by(filt(FIN,'rg'),'r',4,'rev'),pc=[C.c1,C.c4,C.c3,C.c2];
+   mk('c2',{type:'doughnut',data:{labels:REG,datasets:[{data:rg,backgroundColor:pc.map((c,i)=>!S.rg.size||S.rg.has(i)?c:al(c,.2)),borderColor:C.bg,borderWidth:2}]},options:{...opt({click:i=>one('rg',i),tt:{label:c=>` ${c.label}: ${cr(c.raw)}`}}),cutout:'62%'}});
+   const all=filt(FIN),ag=AGE.map((_,k)=>sum(all,x=>x.ag[k]));
+   mk('c3',{type:'bar',data:{labels:AGE,datasets:[{label:'Overdue',data:ag,backgroundColor:[C.c4,C.c1,C.c3,C.c2],borderRadius:2}]},options:opt({leg:false,sc:{y:{ticks:{callback:tickCr}}},tt:{label:c=>' '+cr(c.raw)}})});
+  }},
+ {n:'Claims operations',sl:[['Payer','py',PAY],['Team','tm',TEAM]],
+  html(){
+   const all=filt(CLM),mo=filt(CLM,'ms'),rec=sum(all,'rec'),proc=sum(all,'proc'),sp=f=>by(mo,'m',12,f);
+   const tat=r=>{const p=sum(r,'proc');return p?sum(r,x=>x.tat*x.proc)/p:0},fp=r=>{const p=sum(r,'rec');return p?sum(r,x=>x.fp*x.rec)/p:0};
+   const st=[['Received',rec],['Validated',sum(all,'val')],['Processed',proc],['Paid',sum(all,'paid')]];
+   return `<div class="kps">${kpi('Claims received',num(rec),dlt(CLM,r=>sum(r,'rec')),true,sp('rec'))}${kpi('Processed',num(proc),dlt(CLM,r=>sum(r,'proc')),true,sp('proc'))}${kpi('Pending over 7 days',num(sum(all,'pend')),dlt(CLM,r=>sum(r,'pend')),false,sp('pend'))}${kpi('Avg turnaround',tat(all).toFixed(1)+' days',dlt(CLM,tat),false,by(mo,'m',12,x=>x.tat*x.proc).map((v,i)=>{const p=sum(mo.filter(x=>x.m===i),'proc');return p?v/p:0}))}${kpi('First-pass rate',(fp(all)*100).toFixed(1)+'%',dpt(CLM,fp),true,by(mo,'m',12,x=>x.fp*x.rec),true)}</div>`
+    +vis('s8','Claims received vs processed',`<div class="sg">${hint(S.gran==='Q'?'Click a quarter to drill in':'Click a month to filter')}${granSeg}</div>`,canv('c1',true))
+    +vis('s4','Claims by payer',hint('Click a slice'),canv('c2',true))
+    +vis('s4','Claims pipeline','',`<div class="fn">${st.map(([n,v])=>`<div class="fnr"><span>${n}</span><div style="width:${rec?v/rec*100:0}%" title="${num(v)}">${num(v)} · ${rec?(v/rec*100).toFixed(0):0}%</div></div>`).join('')}</div>`)
+    +vis('s8','Where pending claims are stuck',hint('Pending over 7 days, by reason'),canv('c3'))
+    +vis('s12','Team performance',hint('Click a row to filter by team'),teamTable())},
+  charts(){
+   const mo=filt(CLM,'ms'),rc=ser(mo,'rec'),pr=ser(mo,'proc');
+   mk('c1',{type:'line',data:{labels:keys(),datasets:[{label:'Received',data:rc,borderColor:C.c1,backgroundColor:C.c1,pointRadius:rc.map((_,i)=>isK(i)?4:2),pointBackgroundColor:rc.map((_,i)=>isK(i)?C.c1:al(C.c1,.3)),tension:.3},{label:'Processed',data:pr,borderColor:C.c3,backgroundColor:al(C.c3,.15),fill:true,pointRadius:pr.map((_,i)=>isK(i)?4:2),tension:.3}]},
+     options:opt({int:{mode:'index',intersect:false},click:clickK,sc:{y:{ticks:{callback:v=>num(v)}}},tt:{label:c=>` ${c.dataset.label}: ${num(c.raw)}`}})});
+   const py=by(filt(CLM,'py'),'y',4,'rec'),pc=[C.c1,C.c4,C.c3,C.c5];
+   mk('c2',{type:'doughnut',data:{labels:PAY,datasets:[{data:py,backgroundColor:pc.map((c,i)=>!S.py.size||S.py.has(i)?c:al(c,.2)),borderColor:C.bg,borderWidth:2}]},options:{...opt({click:i=>one('py',i),tt:{label:c=>` ${c.label}: ${num(c.raw)}`}}),cutout:'62%'}});
+   const all=filt(CLM),sr=SR.map((_,k)=>sum(all,x=>x.sr[k]));
+   mk('c3',{type:'bar',data:{labels:SR,datasets:[{label:'Pending claims',data:sr,backgroundColor:sr.map((v,i)=>v===Math.max(...sr)?C.c2:C.c1),borderRadius:2}]},options:opt({ix:'y',leg:false,sc:{x:{ticks:{callback:v=>num(v)}}},tt:{label:c=>' '+num(c.raw)+' claims'}})});
+  }}
+];
+function mxTable(){
+  const rows=filt(FIN,'rg'),v=REG.map((_,r)=>QN.map((_,q)=>sum(rows.filter(x=>x.r===r&&qOf(x.m)===q),'rev')));
+  const mx=Math.max(...v.flat(),1),ct=QN.map((_,q)=>sum(v,r=>r[q]));
+  const cell=x=>`<td class="n" style="background:${x?`color-mix(in srgb,var(--blue) ${Math.round(x/mx*38)}%,transparent)`:'none'}">${x?(x/1e7).toFixed(2):'—'}</td>`;
+  return `<div class="scroll"><table class="t mx"><thead><tr><th>Region</th>${QN.map(q=>`<th>${q}</th>`).join('')}<th>Total</th></tr></thead><tbody>${v.map((r,i)=>`<tr data-rr="${i}" class="${S.rg.size&&!S.rg.has(i)?'dim':''}"><td>${REG[i]}</td>${r.map(cell).join('')}<td class="n"><b>${(sum(r,x=>x)/1e7).toFixed(2)}</b></td></tr>`).join('')}</tbody><tfoot><tr><td>Total</td>${ct.map(x=>`<td class="n">${x?(x/1e7).toFixed(2):'—'}</td>`).join('')}<td class="n">${(sum(ct,x=>x)/1e7).toFixed(2)}</td></tr></tfoot></table></div>`}
+function custRows(){const all=filt(FIN);return CUS.map(c=>{const rr=all.filter(x=>x.r===c.r),b=sum(rr,'rev')*c.w,od=sum(rr,'od')*c.w*c.o;return{n:c.n,r:REG[c.r],b,i:Math.round(sum(rr,'inv')*c.w),od,op:b?od/b:0}}).filter(x=>x.b>0)}
+function custTable(){
+  const rows=custRows().sort((a,b)=>(a[S.sort.k]>b[S.sort.k]?1:-1)*S.sort.d).slice(0,8),mx=Math.max(...rows.map(x=>x.b),1);
+  const H=[['n','Customer'],['r','Region'],['b','Billed'],['i','Invoices'],['od','Overdue'],['op','Overdue %']];
+  return `<div class="scroll"><table class="t srt"><thead><tr>${H.map(([k,l])=>`<th data-sort="${k}" class="${k==='n'||k==='r'?'':'n'}">${l}${S.sort.k===k?(S.sort.d<0?' ↓':' ↑'):''}</th>`).join('')}</tr></thead><tbody>${rows.map(x=>`<tr><td>${esc(x.n)}</td><td>${x.r}</td><td class="n db"><i style="width:${x.b/mx*100}%"></i><b>${cr(x.b)}</b></td><td class="n">${num(x.i)}</td><td class="n">${cr(x.od)}</td><td class="n ${x.op>.12?'bd':''}">${(x.op*100).toFixed(1)}%</td></tr>`).join('')||'<tr><td colspan="6" class="empty">No customers for this selection</td></tr>'}</tbody></table></div>`}
+function teamTable(){
+  const rows=filt(CLM,'tm'),T=TEAM.map((n,t)=>{const r=rows.filter(x=>x.t===t),p=sum(r,'proc'),rc=sum(r,'rec');return{n,t,rc,p,sla:p?sum(r,'sla')/p:0,tat:p?sum(r,x=>x.tat*x.proc)/p:0,fp:rc?sum(r,x=>x.fp*x.rec)/rc:0}});
+  const mt=Math.max(...T.map(x=>x.tat),1);
+  return `<div class="scroll"><table class="t mx"><thead><tr><th>Team</th><th>Received</th><th>Processed</th><th>Within SLA</th><th>Avg turnaround</th><th>First-pass rate</th></tr></thead><tbody>${T.map(x=>`<tr data-tm="${x.t}" class="${S.tm.size&&!S.tm.has(x.t)?'dim':''}"><td>${x.n}</td><td class="n">${num(x.rc)}</td><td class="n">${num(x.p)}</td><td class="n ${x.sla<.9?'bd':x.sla>=.95?'gd':''}">${(x.sla*100).toFixed(1)}%</td><td class="n db"><i style="width:${x.tat/mt*100}%"></i><b>${x.tat.toFixed(2)} days</b></td><td class="n">${(x.fp*100).toFixed(1)}%</td></tr>`).join('')}</tbody></table></div>`}
+
+const pgt=$('#pgt'),slc=$('#slc'),pcv=$('#pcv'),pbi=$('#pbi');
+function draw(){
+  charts.splice(0).forEach(c=>c.destroy());
+  C={c1:cv('--blue'),c2:cv('--red'),c3:cv('--c3'),c4:cv('--c4'),c5:cv('--c5'),good:cv('--good'),bg:cv('--bg'),mute:cv('--mute'),line:cv('--line'),ink:cv('--ink')};
+  if(typeof Chart!=='undefined'){Chart.defaults.color=C.mute;Chart.defaults.borderColor=C.line;Chart.defaults.font.family='"Segoe UI",system-ui,-apple-system,sans-serif';Chart.defaults.font.size=12}
+  const P=PAGES[S.pg];
+  pgt.innerHTML=PAGES.map((p,i)=>`<button role="tab" aria-selected="${i===S.pg}" class="${i===S.pg?'on':''}" data-pg="${i}">${p.n}</button>`).join('');
+  const s=SEL(),qa=QN.map((_,q)=>S.ms.size===3&&[0,1,2].every(j=>S.ms.has(q*3+j)));
+  const pills=[];if(S.ms.size&&!qa.some(Boolean))pills.push('Month: '+s.map(m=>MON[m]).join(', '));
+  P.sl.forEach(([l,k,names])=>{if(S[k].size)pills.push(l+': '+[...S[k]].map(i=>names[i]).join(', '))});
+  slc.innerHTML=`<div class="sg"><span class="sl">Period</span><div class="seg"><button data-per="-1" class="${!S.ms.size?'on':''}">FY 2025–26</button>${QN.map((q,i)=>`<button data-per="${i}" class="${qa[i]?'on':''}">${q}</button>`).join('')}</div></div>`
+   +P.sl.map(([l,k,names])=>`<div class="sg"><span class="sl">${l}</span>${names.map((n,i)=>`<button class="chip ${S[k].has(i)?'on':''}" data-k="${k}" data-v="${i}" aria-pressed="${S[k].has(i)}">${n}</button>`).join('')}</div>`).join('')
+   +`<div class="fp">${pills.map(x=>`<span>${esc(x)}</span>`).join('')}${(S.ms.size||P.sl.some(([,k])=>S[k].size))?'<button class="rst" data-reset>Clear filters</button>':''}</div>`;
+  pcv.innerHTML=P.html();
+  P.charts();
+}
+pbi.addEventListener('click',e=>{
+  const b=e.target.closest('button,tr[data-rr],tr[data-tm],th[data-sort]');if(!b)return;const d=b.dataset;
+  if(d.pg!=null){S.pg=+d.pg;S.rg.clear();S.pr.clear();S.py.clear();S.tm.clear();try{localStorage.setItem('rk-pg',S.pg)}catch(x){}draw()}
+  else if(d.per!=null){const q=+d.per;S.ms=q<0?new Set():new Set([q*3,q*3+1,q*3+2]);draw()}
+  else if(d.k){const st=S[d.k],v=+d.v;st.has(v)?st.delete(v):st.add(v);draw()}
+  else if(d.g){S.gran=d.g;draw()}
+  else if('reset' in d){S.ms.clear();S.rg.clear();S.pr.clear();S.py.clear();S.tm.clear();draw()}
+  else if(d.rr!=null)one('rg',+d.rr);
+  else if(d.tm!=null)one('tm',+d.tm);
+  else if(d.sort){S.sort=S.sort.k===d.sort?{k:d.sort,d:-S.sort.d}:{k:d.sort,d:d.sort==='n'||d.sort==='r'?1:-1};draw()}
+  else if(d.copy==='mx'){const rows=filt(FIN,'rg');copyText(b,toCSV([['Region',...QN,'Total'],...REG.map((n,r)=>{const v=QN.map((_,q)=>sum(rows.filter(x=>x.r===r&&qOf(x.m)===q),'rev')/1e7);return[n,...v.map(x=>x.toFixed(2)),sum(v,x=>x).toFixed(2)]})]))}
+});
+try{const g=+localStorage.getItem('rk-pg');if(g>=0&&g<PAGES.length)S.pg=g}catch(e){}
+const redraw=()=>draw();
+const themeObs=new MutationObserver(redraw);themeObs.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme','class']});
+try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',redraw)}catch(e){}
+draw();
+}
+</script>
+</body>
+</html>
