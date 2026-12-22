@@ -239,6 +239,22 @@ tr.flash td,td.flash{animation:fl 1.2s ease-out}
 </section>
 
 <style>
+/* Job auto-apply */
+.jac{display:grid;grid-template-columns:230px 200px minmax(0,1fr);gap:16px;align-items:start}
+.ph.ja{background:#1d4f91}.ph.jo{background:#2f3a48}
+.jme{padding:12px;display:flex;flex-direction:column;gap:10px}
+.jme label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--mute)}
+.jme input,.jme select{min-height:36px;padding:4px 8px;border:1px solid var(--line);border-radius:4px;background:var(--bg)}
+.jwhy{white-space:normal!important;color:var(--mute);font-size:12px;min-width:170px}
+.pill.ask{color:var(--c3);border-color:currentColor}
+tr.ask td{background:color-mix(in srgb,var(--c3) 10%,transparent)}
+.jq{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 12px;border:1px solid color-mix(in srgb,var(--c3) 50%,var(--line));border-radius:6px;margin-bottom:8px}
+.jq b{flex:1 1 260px}.jq input{min-height:38px;padding:4px 8px;border:1px solid var(--line);border-radius:4px;background:var(--bg);width:150px}
+.jdl{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+@media(max-width:980px){.jac{grid-template-columns:1fr}.jac .steps{flex-direction:row;overflow-x:auto}.jac .steps li{flex:none;width:180px}}
+</style>
+
+<style>
 /* Salesforce → SAP */
 .sfc{display:grid;grid-template-columns:minmax(0,1fr) 210px minmax(0,1fr);gap:16px;align-items:start}
 .pane{border:1px solid var(--line);border-radius:6px;overflow:hidden}
@@ -533,6 +549,7 @@ const projects=[
   {k:'py',t:'Python merge & email',at:'Cotiviti · Eclat',p:'Branch files had to be merged and reconciled by hand every day.',b:'A scheduled script merges the files, removes duplicates, reconciles against the bank and emails the report.',r:'Hours of manual sorting removed.',g:['Python','Pandas','Scheduling']},
   {k:'pq',t:'Power Query one-click refresh',at:'Eclat · Family Health Plan',p:'Daily, weekly and monthly reports were rebuilt by hand every cycle.',b:'Workbooks that pull, clean, merge and pivot the data with one Refresh All.',r:'60% less reporting time; 15+ hrs a week saved.',g:['Power Query','Excel','VBA']},
   {k:'pa',t:'Power Apps work tracker',at:'Cotiviti',p:'The team tracked work in scattered manual sheets and chased updates.',b:'A Power App for tracking, with Power Automate flows for alerts and reminders.',r:'80% better workflow efficiency.',g:['Power Apps','Power Automate']},
+  {k:'ja',t:'Job auto-apply bot',at:'Personal project',p:'Applying to jobs on LinkedIn and Naukri meant the same searches and the same forms every day.',b:'A Python + Playwright tool that runs every morning, applies only to jobs that fit my skills and experience, answers forms from my own details, asks me instead of guessing, and emails a daily report. It has a local web page for setup.',r:'Runs daily on its own; shared free with friends.',g:['Python','Playwright','Automation']},
   {k:'bi',t:'Power BI dashboards',at:'All roles',p:'Managers had no single view of P&L, revenue, claims and team KPIs.',b:'P&L, revenue, spend, claims and KPI reports with DAX models fed by Power Query.',r:'Used by managers in monthly reviews.',g:['Power BI','DAX','Tableau']}
 ];
 let tok=0;
@@ -815,7 +832,100 @@ function dPa(el,t){
   };
   render();
 }
-const DEM={sf:dSf,st:dSt,py:dPy,pq:dPq,pa:dPa,bi:el=>{el.innerHTML=`<div class="bil"><p style="margin:0;max-width:60ch">The Power BI report has its own section with three pages, slicers, drill-down from quarters to months, and click-to-filter on every visual.</p><a class="btn pri" href="#dashboards">Open the dashboards</a></div>`}};
+/* ---- Job auto-apply ---- */
+const JOBS0=[
+  {id:1,ti:'Data Analyst',co:'Northwind Retail',src:'LinkedIn',min:2,sk:['SQL','Power BI','Excel'],q:['Expected CTC (in LPA)','Years of experience in SQL']},
+  {id:2,ti:'MIS Analyst',co:'Kaveri Finserv',src:'Naukri',min:1,sk:['Excel','SQL','VBA'],q:['Notice period (days)']},
+  {id:3,ti:'Lead Data Analyst',co:'Helix Health',src:'LinkedIn',min:3,sk:['SQL','Python'],q:[]},
+  {id:4,ti:'Data Scientist',co:'Orbit Labs',src:'Naukri',min:6,sk:['Python','ML'],q:[]},
+  {id:5,ti:'Business Analyst',co:'Bluepeak Learning',src:'Naukri',min:2,sk:['SQL','Excel','Power BI'],q:['Years of experience in Alteryx','Notice period (days)']},
+  {id:6,ti:'Power BI Developer',co:'Coastal IT',src:'LinkedIn',min:2,sk:['Power BI','DAX','SQL'],q:['Years of experience in Power BI','Are you willing to relocate?']},
+  {id:7,ti:'Java Developer',co:'Sahyadri Networks',src:'LinkedIn',min:2,sk:['Java','Spring'],q:[]},
+  {id:8,ti:'Data Analyst Intern',co:'Pixel Analytics',src:'Naukri',min:0,sk:['Excel'],q:[]}
+];
+function dJa(el,t){
+  let jobs,learnt={},busy=false,steps,rid=0;
+  const STN=['Search LinkedIn & Naukri','Check title, experience & skills','Answer form questions','Apply','Email the daily report'];
+  const SKIPW=['lead','head','manager','intern','director'];
+  const reset=()=>{jobs=JOBS0.map(j=>({...j,st:'queued',why:''}));learnt={};steps=STN.map(()=>({s:'',d:''}))};
+  reset();
+  el.innerHTML=`<div class="ui"><div class="jac">
+    <div class="pane"><div class="ph ja">Your details (My details page)</div><div class="jme">
+      <label>Skills, comma separated<input id="jsk" value="SQL, Power BI, Excel, Python, DAX"></label>
+      <label>Total experience (years)<select id="jex">${[0,1,2,3,4,5,6,8].map(n=>`<option${n===3?' selected':''}>${n}</option>`).join('')}</select></label>
+      <label>Expected CTC (LPA)<input id="jct" value="8"></label>
+      <label>Notice period (days)<input id="jnp" value="30"></label>
+      <label>Willing to relocate<select id="jrl"><option>Yes</option><option>No</option></select></label>
+    </div></div>
+    <ol class="steps" id="jas" aria-label="Automation steps"></ol>
+    <div class="pane"><div class="ph jo">Today's jobs</div><div class="scroll"><table class="t" id="jat"></table></div></div>
+  </div>
+  <div class="dctl"><button class="run" id="jar">Run today's search</button><button class="ghost" id="jax">Reset demo</button><span class="muted" id="jam">Sample jobs and companies. Change your details and run again.</span></div>
+  <div id="jaq"></div>
+  <div class="jdl"><a class="btn pri" href="https://drive.google.com/file/d/16lZzWDXLlpOzhTJpG5254O1SwR16W3yz/view?usp=drive_link" target="_blank" rel="noopener">Download the tool (free)</a><span class="muted">Windows · Python · runs on your own laptop with your own details. A step-by-step guide is inside.</span></div></div>`;
+  const tb=$('#jat',el),sl=$('#jas',el),qb=$('#jaq',el),msg=$('#jam',el),btn=$('#jar',el);
+  const SL={queued:'Queued',valid:'Checking',posted:'Applied',exception:'Skipped',ask:'Needs your answer'};
+  const me=()=>{const sk=$('#jsk',el).value.split(',').map(x=>x.trim().toLowerCase()).filter(Boolean);
+    return{sk,ex:+$('#jex',el).value,ct:$('#jct',el).value.trim(),np:$('#jnp',el).value.trim(),rl:$('#jrl',el).value}};
+  const rT=()=>tb.innerHTML=`<thead><tr><th>Job</th><th class="n">Min yrs</th><th>Skills asked</th><th>Status</th><th>Why</th></tr></thead><tbody>${jobs.map(j=>`<tr class="${j.st}"><td><b>${esc(j.ti)}</b><br><span class="muted">${esc(j.co)} · ${esc(j.src)}</span></td><td class="n">${j.min}</td><td>${j.sk.map(esc).join(', ')}</td><td><span class="pill ${j.st}">${SL[j.st]}</span></td><td class="jwhy">${esc(j.why)}</td></tr>`).join('')}</tbody>`;
+  const rS=()=>sl.innerHTML=steps.map((s,i)=>`<li class="${s.s}"><i>${s.s==='done'?'✓':i+1}</i><div>${STN[i]}<small>${esc(s.d)}</small></div></li>`).join('');
+  const rQ=()=>{const qs=[...new Set(jobs.filter(j=>j.st==='ask').flatMap(j=>j.miss))];
+    qb.innerHTML=qs.length?`<h4 class="exh">Questions it did not know (${qs.length}). It never guesses, so answer once and run again.</h4>${qs.map(q=>`<div class="jq"><b>${esc(q)}</b><input data-q="${esc(q)}" aria-label="${esc(q)}" placeholder="Your answer"><button class="ghost" data-save="${esc(q)}">Save answer</button></div>`).join('')}`:''};
+  const all=()=>{rT();rS();rQ()};
+  const set=(i,s,d='')=>{steps[i]={s,d};rS()};
+  function answer(q,m){
+    if(learnt[q])return learnt[q];
+    const lq=q.toLowerCase();
+    if(lq.includes('ctc'))return m.ct||null;
+    if(lq.includes('notice'))return m.np||null;
+    if(lq.includes('relocate'))return m.rl;
+    const y=lq.match(/experience in (.+)$/);
+    if(y)return m.sk.includes(y[1].trim())?String(m.ex):null;
+    return null;
+  }
+  async function run(){
+    if(busy)return;busy=true;const r0=++rid;const dead=()=>t!==tok||r0!==rid;btn.disabled=true;steps=STN.map(()=>({s:'',d:''}));
+    const m=me();const todo=jobs.filter(j=>j.st!=='posted');
+    todo.forEach(j=>{j.st='queued';j.why=''});rT();rQ();
+    set(0,'active');await sleep(700);if(dead())return;
+    set(0,'done',`${todo.length} new job${todo.length===1?'':'s'} found`);
+    set(1,'active');let fit=[];
+    for(const j of todo){await sleep(260);if(dead())return;
+      j.st='valid';rT();await sleep(160);if(dead())return;
+      const w=SKIPW.find(x=>new RegExp('\\b'+x+'\\b','i').test(j.ti));
+      const hit=j.sk.filter(s=>m.sk.includes(s.toLowerCase())).length;
+      if(w){j.st='exception';j.why=`Title has "${w}", a word you skip`}
+      else if(j.min>m.ex+1){j.st='exception';j.why=`Needs ${j.min}+ yrs, you have ${m.ex}`}
+      else if(hit/j.sk.length<0.5){j.st='exception';j.why=`Only ${hit} of ${j.sk.length} skills match`}
+      else{fit.push(j);j.why=`${hit} of ${j.sk.length} skills match`}
+      rT()}
+    set(1,'done',`${fit.length} fit, ${todo.length-fit.length} skipped`);
+    set(2,'active');await sleep(600);if(dead())return;
+    const ok=[];
+    fit.forEach(j=>{j.miss=j.q.filter(q=>answer(q,m)===null);
+      if(j.miss.length){j.st='ask';j.why='Unknown: '+j.miss.join('; ')}
+      else{ok.push(j);j.why=j.q.length?j.q.map(q=>`${q}: ${answer(q,m)}`).join('; '):j.why}});
+    rT();rQ();set(2,'done',`${ok.length} ready, ${fit.length-ok.length} waiting for you`);
+    set(3,'active');
+    for(const j of ok){await sleep(380);if(dead())return;j.st='posted';rT();
+      const r=tb.querySelectorAll('tr')[jobs.indexOf(j)+1];if(r)r.classList.add('flash')}
+    set(3,'done',`${ok.length} application${ok.length===1?'':'s'} sent`);
+    set(4,'active');await sleep(600);if(dead())return;
+    const ap=jobs.filter(j=>j.st==='posted').length,sk=jobs.filter(j=>j.st==='exception').length,as=jobs.filter(j=>j.st==='ask').length;
+    set(4,'done',`Applied ${ap}, skipped ${sk}, ${as} need you`);
+    msg.textContent=as?'Answer the questions below, then run again: the waiting jobs go through.':'Done. In the real tool this runs every morning and the report lands in your inbox.';
+    busy=false;btn.disabled=false;
+  }
+  btn.onclick=run;
+  $('#jax',el).onclick=()=>{rid++;busy=false;btn.disabled=false;reset();msg.textContent='Sample jobs and companies. Change your details and run again.';all()};
+  qb.onclick=e=>{const b=e.target.closest('button[data-save]');if(!b)return;const q=b.dataset.save;
+    const inp=[...qb.querySelectorAll('input[data-q]')].find(i=>i.dataset.q===q);const v=inp.value.trim();
+    if(!v){inp.focus();return}learnt[q]=v;
+    jobs.forEach(j=>{if(j.st==='ask'&&j.miss.every(x=>learnt[x])){j.st='queued';j.why='Answer saved, will apply on next run'}});
+    rT();rQ();msg.textContent='Saved. It will use this answer from now on. Press Run again.'};
+  all();
+}
+const DEM={sf:dSf,st:dSt,py:dPy,pq:dPq,pa:dPa,ja:dJa,bi:el=>{el.innerHTML=`<div class="bil"><p style="margin:0;max-width:60ch">The Power BI report has its own section with three pages, slicers, drill-down from quarters to months, and click-to-filter on every visual.</p><a class="btn pri" href="#dashboards">Open the dashboards</a></div>`}};
 let p0=0;try{p0=+localStorage.getItem('rk-proj')||0}catch(e){}
 showP(p0>=0&&p0<projects.length?p0:0);
 
