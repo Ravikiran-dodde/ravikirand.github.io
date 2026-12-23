@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,7 +8,7 @@
 <meta name="description" content="Ravi Kiran D — Data Analyst, MIS Analyst and Process & Automation Specialist in Hyderabad. Live demos of Power BI, SQL, Python, Streamlit, Power Query, Power Apps, SAP and Salesforce automation.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&family=Source+Sans+3:wght@400;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: calm, precise, confident — a working analyst's portfolio that proves itself by running
    IDEA: a scientific plate — the work drawn as labelled figures, then the tools themselves, live
@@ -27,8 +27,147 @@ h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:28px}
 .scroll{overflow-x:auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
+<style id="warm">
+/* Warm editorial: cream paper, burnt orange, ink. Fraunces + Manrope. */
+:root,:root[data-theme=light]{color-scheme:light;--bg:#f5ede2;--ink:#1e1814;--mute:#6f645a;--line:#e2d5c4;--red:#df5426;--blue:#24435e;--soft:#ede2d3;--good:#2f7a4b;--c3:#c98a1b;--c4:#7f9db8;--c5:#9b8f83;--or:#e2582a;--or2:#c94a1f;--cream:#fbf5ec}
+html{overflow-x:clip}
+body{font:17px/1.65 "Manrope",system-ui,sans-serif;background:var(--bg)}
+h1,h2,h3{font-family:"Fraunces",Georgia,serif;font-weight:600;letter-spacing:-.015em}
+h2{font-size:clamp(38px,5.4vw,76px);font-weight:400;line-height:1;margin-bottom:40px}
+h2 em,h1 em{font-style:italic;color:var(--or)}
+.band>.wrap>h2:first-child,.band .wrap>div>h2{position:relative}
+.sec-no{display:block;font:600 13px "Manrope",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--or);margin-bottom:14px}
+.btn{font:700 15px "Manrope",sans-serif!important;border-radius:999px!important;padding:0 26px!important;transition:transform .3s cubic-bezier(.2,.8,.2,1),background .3s,color .3s!important}
+.btn:hover{transform:translateY(-2px)}
+.run{border-radius:999px!important;background:var(--ink)!important}
+.ghost{border-radius:999px!important}
+.tabs button{border-radius:999px!important;font-family:"Manrope",sans-serif!important;font-weight:600!important}
+.tabs button[aria-selected=true]{background:var(--ink)!important;color:var(--cream)!important;border-color:var(--ink)!important}
+.case,.demo{background:var(--cream)!important}
+.case{border-radius:22px 22px 0 0!important}.demo{border-radius:0 0 22px 22px!important}
+.pbi{border-radius:22px!important;overflow:hidden}
+.job{padding:34px 0!important}
+.job h3{font-size:28px!important;font-weight:400}
+.job .org{color:var(--or)!important}
+.stats{background:var(--ink)!important}
+.stat b{font-family:"Fraunces",serif;font-weight:400;font-size:clamp(48px,6vw,84px)!important}
+.stat b em{color:var(--or)!important;font-style:italic}
+.sk{border-top:1px solid var(--ink)!important}
+.chips span{border-radius:999px!important;background:var(--cream);transition:background .25s,color .25s,transform .25s}
+.chips span:hover{background:var(--or);color:#fff;border-color:var(--or)!important;transform:rotate(-2deg) scale(1.05)}
+.contact{background:var(--or)!important;color:var(--cream)!important}
+.contact h2{color:var(--cream)!important}.contact h2 em{color:var(--ink)}
+.contact .sec-no{color:var(--ink)}
+.ci{border-color:rgba(255,255,255,.35)!important;border-radius:20px!important;transition:background .3s}
+.ci:hover{background:rgba(255,255,255,.08)}
+.ci a,.ci span{color:var(--cream)!important}.ci a:hover{color:var(--ink)!important}
+.copy{color:var(--cream)!important;border-radius:999px!important;font-family:"Manrope",sans-serif!important}
+.nav{background:rgba(245,237,226,.82)!important;border-bottom:1px solid transparent!important;transition:border-color .3s}
+.nav.sc{border-bottom-color:var(--line)!important}
+.brand{font-family:"Fraunces",serif;font-weight:600;font-size:22px!important}
+.brand::after{content:".";color:var(--or)}
+.links a{font-weight:600;position:relative}
+.links a::after{content:"";position:absolute;left:0;bottom:9px;width:100%;height:1.5px;background:var(--or);transform:scaleX(0);transform-origin:right;transition:transform .35s}
+.links a:hover::after{transform:scaleX(1);transform-origin:left}
+.links a:hover{color:var(--ink)!important}
+/* ---------- hero ---------- */
+.hw{background:var(--or);color:var(--cream);padding:0!important;position:relative;overflow:hidden;min-height:calc(100vh - 61px);display:flex;flex-direction:column}
+.hw .meta{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:22px max(5vw,16px) 0;font:600 13px "Manrope",sans-serif;letter-spacing:.14em;text-transform:uppercase;opacity:.92}
+.hw .meta i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#bff5c9;margin-right:8px;box-shadow:0 0 0 0 rgba(191,245,201,.7);animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 10px rgba(191,245,201,0)}100%{box-shadow:0 0 0 0 rgba(191,245,201,0)}}
+.hgrid{flex:1;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:end;gap:20px;padding:0 max(5vw,16px);position:relative}
+.htxt{padding:6vh 0 9vh;position:relative;z-index:2}
+.hw h1{font-family:"Fraunces",serif;font-weight:400;font-size:clamp(76px,13.5vw,230px);line-height:.86;letter-spacing:-.045em;margin:0 0 30px;color:var(--cream)}
+.hw h1 em{color:var(--ink);font-style:italic;font-weight:400}
+.ln{display:block;overflow:hidden;padding-bottom:.06em}
+.ln>span{display:inline-block;transform:translateY(105%);animation:up 1.1s cubic-bezier(.19,1,.22,1) forwards}
+@keyframes up{to{transform:none}}
+.hw .lede{font-size:clamp(17px,1.4vw,20px);max-width:46ch;margin:0 0 30px;color:#fff3e6}
+.hw .lede b{color:var(--ink);font-weight:700}
+.hw .btn{border-color:var(--cream)!important;color:var(--cream)!important}
+.hw .btn.pri{background:var(--ink)!important;border-color:var(--ink)!important;color:var(--cream)!important}
+.hw .btn:hover{background:var(--cream)!important;color:var(--ink)!important;border-color:var(--cream)!important}
+.fi{opacity:0;transform:translateY(24px);animation:fi 1s cubic-bezier(.19,1,.22,1) forwards}
+@keyframes fi{to{opacity:1;transform:none}}
+/* photo stage */
+.stage{position:relative;align-self:end;height:min(78vh,760px);display:flex;justify-content:center;align-items:flex-end;perspective:1200px}
+.arch{position:absolute;bottom:0;left:50%;width:min(36vw,470px);height:88%;transform:translateX(-50%);background:var(--or2);border-radius:999px 999px 0 0}
+.arch::before{content:"";position:absolute;inset:18px 18px 0;border:1.5px dashed rgba(251,245,236,.45);border-radius:999px 999px 0 0;border-bottom:0}
+.me{position:relative;z-index:1;height:96%;max-width:100%;object-fit:contain;object-position:bottom;filter:drop-shadow(0 30px 40px rgba(60,20,5,.35));transform:translateY(30px) scale(.96);opacity:0;animation:fi 1.4s .5s cubic-bezier(.19,1,.22,1) forwards;transition:transform .2s ease-out;will-change:transform}
+.ph-empty{position:relative;z-index:1;height:86%;aspect-ratio:3/4;display:grid;place-items:end center}
+.ph-empty svg{width:100%;height:100%}
+.ph-empty span{position:absolute;top:42%;left:0;right:0;text-align:center;font:600 14px "Manrope";letter-spacing:.1em;text-transform:uppercase;color:rgba(251,245,236,.8)}
+.badge{position:absolute;z-index:3;width:150px;height:150px;left:2%;top:12%;animation:spin 18s linear infinite}
+.badge text{font:700 12.5px "Manrope",sans-serif;letter-spacing:.24em;fill:var(--cream);text-transform:uppercase}
+.badge .dot{fill:var(--ink)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.stk{position:absolute;z-index:3;background:var(--cream);color:var(--ink);font:700 14px "Manrope",sans-serif;padding:10px 16px;border-radius:14px;box-shadow:0 12px 30px -10px rgba(60,20,5,.45);white-space:nowrap;opacity:0;animation:pop .8s cubic-bezier(.34,1.56,.64,1) forwards}
+.stk b{font:italic 600 22px "Fraunces",serif;color:var(--or);margin-right:6px}
+.stk.s1{right:-2%;top:22%;--r:6deg;animation-delay:1.2s}
+.stk.s2{left:0;bottom:24%;--r:-7deg;animation-delay:1.4s}
+.stk.s3{right:4%;bottom:9%;--r:-3deg;animation-delay:1.6s;background:var(--ink);color:var(--cream)}
+@keyframes pop{from{opacity:0;transform:scale(.4) rotate(calc(var(--r) * 3))}to{opacity:1;transform:rotate(var(--r))}}
+.scrl{position:absolute;left:max(5vw,16px);bottom:22px;font:600 12px "Manrope";letter-spacing:.2em;text-transform:uppercase;display:flex;align-items:center;gap:10px;color:var(--cream);text-decoration:none;z-index:3}
+.scrl::before{content:"";width:40px;height:1.5px;background:currentColor;animation:ln 2s ease-in-out infinite;transform-origin:left}
+@keyframes ln{0%{transform:scaleX(0)}50%{transform:scaleX(1);transform-origin:left}51%{transform-origin:right}100%{transform:scaleX(0);transform-origin:right}}
+/* marquee */
+.mqw{background:var(--ink);color:var(--cream);padding:26px 0!important;overflow:hidden;position:relative;z-index:4;border-bottom:1px solid #3a302a}
+.mqw .tr{display:flex;width:max-content;animation:mq 34s linear infinite}
+.mqw span{font:italic 400 clamp(30px,3.6vw,52px) "Fraunces",serif;padding:0 28px;white-space:nowrap;display:flex;align-items:center;gap:56px}
+.mqw span::after{content:"\273A";font-style:normal;color:var(--or);font-size:.6em}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* reveal */
+.rv{opacity:0;transform:translateY(40px);transition:opacity 1s cubic-bezier(.19,1,.22,1),transform 1s cubic-bezier(.19,1,.22,1)}
+.rv.in{opacity:1;transform:none}
+/* cursor */
+#dot{position:fixed;left:0;top:0;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--or);pointer-events:none;z-index:100;transition:width .25s,height .25s,margin .25s,background .25s;mix-blend-mode:multiply}
+#dot.big{width:64px;height:64px;margin:-32px 0 0 -32px;background:rgba(226,88,42,.25)}
+@media (hover:none){#dot{display:none}}
+@media(max-width:600px){.hw .meta span:nth-child(2){display:none}}
+@media(max-width:900px){.hgrid{grid-template-columns:1fr}.stage{height:62vh;order:2}.htxt{padding:5vh 0 2vh}.arch{width:78vw}.badge{width:110px;height:110px}}
+@media (prefers-reduced-motion:reduce){.ln>span,.fi,.me,.stk{animation:none!important;opacity:1!important;transform:none!important}.rv{opacity:1;transform:none}}
+</style>
+<style id="layer">
+.lay{min-height:0!important;height:190vh;display:block!important;overflow:visible!important;background:var(--or)}
+.lay .pin{position:sticky;top:var(--navh,61px);height:calc(100svh - var(--navh,61px));overflow:hidden;background:radial-gradient(70% 60% at 50% 70%,#ea6a3a 0%,var(--or) 55%,#d44e22 100%)}
+.lay .meta{position:relative;z-index:5}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.bigname{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;z-index:1;pointer-events:none;transform:translateY(-4vh)}
+.bigname>span{display:block;overflow:hidden;line-height:.8}
+.bigname>span>span{display:block;font:400 clamp(120px,23vw,420px)/.8 "Fraunces",serif;letter-spacing:-.06em;color:var(--cream);transform:translateY(100%);animation:up 1.3s cubic-bezier(.19,1,.22,1) forwards;will-change:transform}
+.bigname .w2>span{font-style:italic;color:var(--ink);animation-delay:.15s}
+.bigname .w1{will-change:transform}.bigname .w2{will-change:transform}
+.halo{position:absolute;z-index:2;left:50%;bottom:-18vh;width:min(70vh,640px);aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,214,180,.35),transparent 65%)}
+.me2{position:absolute;z-index:3;left:50%;bottom:0;height:88%;max-width:none;transform-origin:50% 100%;translate:-50% 0;filter:drop-shadow(0 30px 50px rgba(70,20,5,.45));opacity:0;animation:fo 1.4s .45s ease forwards;will-change:transform}
+@keyframes fo{to{opacity:1}}
+.lay .badge{left:auto;right:7vw;top:16%;z-index:4}
+.lay .stk{z-index:4}
+.lay .stk.s1{right:auto;left:calc(50% + min(16vw,230px));top:44%}
+.lay .stk.s2{left:auto;right:calc(50% + min(15vw,220px));bottom:auto;top:62%}
+.foot{position:absolute;z-index:5;left:max(5vw,16px);right:max(5vw,16px);bottom:30px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;pointer-events:none}
+.foot>*{pointer-events:auto}
+.lay .lede{max-width:34ch;font-size:16px;margin:0;background:rgba(30,24,20,.18);backdrop-filter:blur(6px);padding:16px 18px;border-radius:16px;border:1px solid rgba(251,245,236,.25)}
+.lay .lede em{font:italic 600 19px "Fraunces",serif;color:var(--cream)}
+.lay .scrl{left:50%;bottom:auto;top:76px;translate:-50% 0;z-index:5;display:none}
+@media(max-width:900px){
+ .lay{height:160vh}
+ .bigname{justify-content:flex-start;padding-top:12vh;transform:none}
+ .bigname>span>span{font-size:31vw}
+ .me2{height:66%}
+ .lay .badge{right:4vw;top:auto;bottom:40%;width:96px;height:96px}
+ .lay .stk.s1{left:auto;right:4vw;top:auto;bottom:30%}
+ .lay .stk.s2{display:none}
+ .bigname{padding-top:15vh}
+ .me2{height:62%}
+ .foot{bottom:18px;justify-content:center}
+ .lay .lede{display:none}
+ .lay .cta{flex-wrap:nowrap}
+}
+@media (prefers-reduced-motion:reduce){.lay{height:auto}.lay .pin{position:relative}.bigname>span>span,.me2{animation:none!important;transform:none!important;opacity:1!important}}
+</style>
 </head>
 <body>
+<div id="dot"></div>
 
 <style>
 .nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
@@ -67,56 +206,24 @@ h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:28px}
 @keyframes run{to{stroke-dashoffset:-24}}
 @media(max-width:860px){.hero{grid-template-columns:1fr}}
 </style>
-<header class="band" id="top">
-  <div class="wrap hero">
-    <div>
-      <h1>Ravi Kiran D</h1>
-      <p class="role">Data Analyst · MIS Analyst · Process &amp; Automation Specialist</p>
-      <p class="lede">About three years of MIS reporting and automation, first in healthcare and now in finance. I work in Power BI, Power Query, Excel/VBA, SQL and Python, and I like taking reports that eat up hours every week and making them run on their own.</p>
-      <div class="cta">
-        <a class="btn pri" href="#projects">Try my projects live</a>
-        <a class="btn" href="#dashboards">Open dashboards</a>
-        <a class="btn" href="#contact">Contact</a>
-      </div>
-      <p class="where">Hyderabad, India · Currently MIS Analyst at EC Council</p>
-    </div>
-    <figure class="plate">
-      <svg viewBox="0 0 640 400" role="img" aria-label="Diagram: Salesforce billing data flows through Python validation into SAP invoices and Power BI dashboards">
-        <defs>
-          <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--blue)"/></marker>
-          <linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--bg)"/><stop offset="1" stop-color="var(--soft)"/></linearGradient>
-          <g id="db"><ellipse cx="0" cy="0" rx="46" ry="12" fill="url(#g)" stroke="var(--ink)" stroke-width="1.5"/><path d="M-46 0v52a46 12 0 0 0 92 0V0" fill="url(#g)" stroke="var(--ink)" stroke-width="1.5"/><path d="M-46 18a46 12 0 0 0 92 0M-46 36a46 12 0 0 0 92 0" fill="none" stroke="var(--line)" stroke-width="1.5"/></g>
-        </defs>
-        <use href="#db" x="80" y="150"/>
-        <text class="lbl" x="80" y="236" text-anchor="middle">Salesforce</text>
-        <text class="sub" x="80" y="254" text-anchor="middle">billing data</text>
-        <rect x="232" y="128" width="176" height="104" rx="8" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.5"/>
-        <rect x="232" y="128" width="176" height="26" rx="8" fill="var(--blue)"/><rect x="232" y="146" width="176" height="8" fill="var(--blue)"/>
-        <circle cx="248" cy="141" r="4" fill="#fff" opacity=".8"/><circle cx="262" cy="141" r="4" fill="#fff" opacity=".6"/>
-        <text class="lbl" x="320" y="184" text-anchor="middle">Python · Streamlit</text>
-        <text class="sub" x="320" y="206" text-anchor="middle">validate · clean · reshape</text>
-        <use href="#db" x="560" y="66"/>
-        <text class="lbl" x="560" y="152" text-anchor="middle">SAP</text>
-        <text class="sub" x="560" y="170" text-anchor="middle">invoice entries</text>
-        <rect x="502" y="232" width="116" height="86" rx="6" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.5"/>
-        <rect x="516" y="286" width="14" height="20" fill="var(--blue)"/><rect x="536" y="270" width="14" height="36" fill="var(--blue)"/><rect x="556" y="258" width="14" height="48" fill="var(--red)"/><rect x="576" y="276" width="14" height="30" fill="var(--blue)"/>
-        <path d="M514 252h32" stroke="var(--line)" stroke-width="3"/>
-        <text class="lbl" x="560" y="340" text-anchor="middle">Power BI</text>
-        <text class="sub" x="560" y="358" text-anchor="middle">P&amp;L · revenue · spend</text>
-        <path class="flow" d="M128 180H228" marker-end="url(#ar)"/>
-        <path class="flow" d="M408 160C460 160 470 96 508 96" marker-end="url(#ar)"/>
-        <path class="flow" d="M408 200C460 200 460 270 498 270" marker-end="url(#ar)"/>
-        <path d="M320 128V70h-70" stroke="var(--red)" fill="none"/><circle cx="320" cy="128" r="3" fill="var(--red)"/>
-        <text class="note" x="244" y="62" text-anchor="end">replaced daily</text>
-        <text class="note" x="244" y="78" text-anchor="end">manual entry</text>
-        <path d="M80 210V316h80" stroke="var(--red)" fill="none"/><circle cx="80" cy="210" r="3" fill="var(--red)"/>
-        <text class="note" x="168" y="312">raw extracts in,</text>
-        <text class="note" x="168" y="328">clean reports out</text>
-      </svg>
-      <figcaption>Fig. 1 — Salesforce-to-SAP invoice automation at EC Council, which also feeds the finance dashboards. Try it live below.</figcaption>
-    </figure>
+<header class="band hw lay" id="top">
+ <div class="pin">
+  <div class="meta fi" style="animation-delay:.1s"><span><i></i>Available for work</span><span>Data · MIS · Automation</span><span id="clk">Hyderabad</span></div>
+  <div class="bigname" aria-hidden="true"><span class="w1"><span>RAVI</span></span><span class="w2"><span>KIRAN</span></span></div>
+  <h1 class="sr">Ravi Kiran D</h1>
+  <div class="halo"></div>
+  <img class="me2" id="me" src="me.png" alt="Ravi Kiran D">
+  <svg class="badge" viewBox="0 0 150 150" aria-hidden="true"><defs><path id="cp" d="M75 75m-58 0a58 58 0 1 1 116 0a58 58 0 1 1-116 0"/></defs><circle class="dot" cx="75" cy="75" r="36"/><text><textPath href="#cp">Power BI · SQL · Python · Automation · </textPath></text><text x="75" y="83" text-anchor="middle" style="font:italic 600 24px Fraunces,serif;letter-spacing:0;fill:#e2582a">RK</text></svg>
+  <div class="stk s1"><b>3</b>years in MIS</div>
+  <div class="stk s2"><b>60%</b>less reporting time</div>
+  <div class="foot">
+    <p class="lede fi" style="animation-delay:.9s"><em>Data analyst</em> who hates doing the same report twice. MIS &amp; automation with <b>Power BI, SQL, Python and Excel/VBA</b>. Now at EC Council.</p>
+    <div class="cta fi" style="animation-delay:1.05s"><a class="btn pri" href="#projects">See my work &rarr;</a><a class="btn" href="#contact">Say hello</a></div>
   </div>
+  <a class="scrl" href="#work">Scroll</a>
+ </div>
 </header>
+<section class="mqw" aria-hidden="true"><div class="tr"><span>Reports that run themselves</span><span>Power BI dashboards</span><span>Python automation</span><span>Salesforce to SAP</span><span>Power Query</span><span>Clean data, fast</span><span>Reports that run themselves</span><span>Power BI dashboards</span><span>Python automation</span><span>Salesforce to SAP</span><span>Power Query</span><span>Clean data, fast</span></div></section>
 
 <style>
 .stats{background:var(--ink);color:var(--bg)}
@@ -147,7 +254,7 @@ h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:28px}
 </style>
 <section class="band" id="work">
   <div class="wrap">
-    <h2>Experience</h2>
+    <span class="sec-no">(01) Experience</span><h2>Where I've <em>worked</em></h2>
     <article class="job">
       <div><h3>MIS Analyst</h3><div class="org">EC Council</div><time>Apr 2026 – Present</time><span class="now">Current role</span></div>
       <ul>
@@ -230,7 +337,7 @@ tr.flash td,td.flash{animation:fl 1.2s ease-out}
 </style>
 <section class="band" id="projects">
   <div class="wrap">
-    <h2>Projects you can run</h2>
+    <span class="sec-no">(02) Projects</span><h2>Projects you can <em>run</em></h2>
     <p class="dintro">Each project below works right here in your browser. Click Run, upload a file, refresh the query or add a task, the same way the teams use the real tools. They are rebuilt with sample data, since the originals run on company systems.</p>
     <div class="tabs" id="ptabs" role="tablist" aria-label="Projects"></div>
     <div class="case" id="pcase"></div>
@@ -435,7 +542,7 @@ td.fx{background:color-mix(in srgb,var(--good) 14%,transparent)}
 </style>
 <section class="band" id="dashboards">
   <div class="wrap">
-    <h2>Power BI dashboards</h2>
+    <span class="sec-no">(03) Dashboards</span><h2>Power BI, <em>live</em></h2>
     <p class="dintro">An interactive report built the way I build them at work. Use the slicers, click any bar, slice or table row to cross-filter the whole page, and switch the trend from quarters to months to drill down. Hover any chart for exact values.</p>
     <div class="pbi ui" id="pbi">
       <div class="pbar"><b>Ravi Kiran D · Finance &amp; operations report</b><span id="pref">Sample data · FY 2025–26</span></div>
@@ -454,9 +561,9 @@ td.fx{background:color-mix(in srgb,var(--good) 14%,transparent)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips span{font-size:14px;padding:5px 12px;border:1px solid var(--line);border-radius:4px}
 </style>
-<section class="band" id="skills" style="background:var(--soft)">
+<section class="band" id="skills">
   <div class="wrap">
-    <h2>Technical skills</h2>
+    <span class="sec-no">(04) Skills</span><h2>Tools I <em>use daily</em></h2>
     <div class="skills" id="sgrid"></div>
   </div>
 </section>
@@ -474,7 +581,7 @@ td.fx{background:color-mix(in srgb,var(--good) 14%,transparent)}
 <section class="band" id="education">
   <div class="wrap two">
     <div>
-      <h2>Education</h2>
+      <span class="sec-no">(05) Education</span><h2>Education</h2>
       <ul class="edu">
         <li><div><b>B.Sc. (First Class)</b><small>Satavahana University</small></div><time>2022</time></li>
         <li><div><b>Diploma in Electrical &amp; Electronics Engineering</b><small>SBTET</small></div><time>2018</time></li>
@@ -502,7 +609,7 @@ footer{padding:24px max(5vw,16px);font-size:14px;color:var(--mute);text-align:ce
 </style>
 <section class="band contact" id="contact">
   <div class="wrap">
-    <h2>Let's work together</h2>
+    <span class="sec-no">(06) Contact</span><h2>Let's work <em>together</em></h2>
     <p>Open to data analyst, MIS and automation roles. If you have reports that take hours every week, I'd like to hear about them.</p>
     <div class="cl">
       <div class="ci"><small>Email</small><a href="mailto:dodderavikiran15@gmail.com">dodderavikiran15@gmail.com</a><br><button class="copy" data-c="dodderavikiran15@gmail.com">Copy email</button></div>
@@ -1104,6 +1211,66 @@ const themeObs=new MutationObserver(redraw);themeObs.observe(document.documentEl
 try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',redraw)}catch(e){}
 draw();
 }
+</script>
+
+<script>
+(()=>{
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// live Hyderabad clock in the hero
+const clk=document.getElementById('clk');
+const tickc=()=>{try{clk.textContent='Hyderabad · '+new Date().toLocaleTimeString('en-IN',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit'})}catch(e){}};tickc();setInterval(tickc,20000);
+// nav border after scroll
+const nav=document.querySelector('.nav');addEventListener('scroll',()=>nav.classList.toggle('sc',scrollY>20),{passive:true});
+// reveal on scroll
+const sel='.sec-no,.band h2,.dintro,.stat,.job,.tabs,.sk,.edu li,.int li,.ci,.contact p,.dnote';
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15,rootMargin:'0px 0px -40px 0px'});
+const arm=()=>document.querySelectorAll(sel).forEach(el=>{if(el.classList.contains('rv'))return;el.classList.add('rv');const i=el.parentElement?[...el.parentElement.children].indexOf(el):0;el.style.transitionDelay=Math.min(i,5)*70+'ms';io.observe(el)});
+if(!RM){arm();setTimeout(arm,1200)}
+// stat counters
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);const n=e.target.firstChild;if(!n||n.nodeType!==3)return;
+  const m=n.textContent.match(/^(\D*)(\d+)(.*)$/);if(!m)return;const end=+m[2],t0=performance.now();
+  (function f(t){const p=Math.min((t-t0)/1500,1);n.textContent=m[1]+Math.round(end*(1-Math.pow(1-p,4)))+m[3];if(p<1)requestAnimationFrame(f)})(t0)}),{threshold:.5});
+if(!RM)document.querySelectorAll('.stat b').forEach(b=>cio.observe(b));
+if(RM||!matchMedia('(hover:hover)').matches)return;
+// cursor dot
+const dot=document.getElementById('dot');let dx=0,dy=0,cx=0,cy=0;
+addEventListener('pointermove',e=>{dx=e.clientX;dy=e.clientY},{passive:true});
+(function lp(){cx+=(dx-cx)*.2;cy+=(dy-cy)*.2;dot.style.transform=`translate(${cx}px,${cy}px)`;requestAnimationFrame(lp)})();
+document.addEventListener('pointerover',e=>dot.classList.toggle('big',!!e.target.closest('a,button,.chips span')));
+// hero depth: photo, arch, badge and stickers move by different amounts with the mouse
+const st=document.getElementById('stage')||document.createElement('div'),hero=document.querySelector('.hw');
+const layers=[['.arch',10],['#me',22],['.ph-empty',22],['.badge',38],['.s1',30],['.s2',26],['.s3',18]];
+hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+  layers.forEach(([q,d])=>{const el=st.querySelector(q);if(!el)return;el.style.translate=`${-x*d}px ${-y*d}px`});
+  const img=st.querySelector('#me,.ph-empty');if(img)img.style.rotate=`y ${x*8}deg`});
+hero.addEventListener('pointerleave',()=>layers.forEach(([q])=>{const el=st.querySelector(q);if(el){el.style.translate='';el.style.rotate=''}}));
+// hero name drifts slower than the page
+
+})();
+</script>
+
+<script>
+(()=>{
+{const n=document.querySelector('.nav');if(n)document.documentElement.style.setProperty('--navh',n.offsetHeight+'px')}
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+const hero=document.querySelector('.lay'),w1=hero.querySelector('.w1'),w2=hero.querySelector('.w2'),me=document.getElementById('me'),
+  badge=hero.querySelector('.badge'),foot=hero.querySelector('.foot'),halo=hero.querySelector('.halo');
+let mx=0,my=0,cx=0,cy=0;const nav=document.querySelector('.nav');let NH=61;const setNH=()=>{NH=nav?nav.offsetHeight:61;document.documentElement.style.setProperty('--navh',NH+'px')};setNH();addEventListener('resize',setNH);
+hero.addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
+function f(){
+  const r=hero.getBoundingClientRect(),span=hero.offsetHeight-innerHeight+NH,p=Math.min(Math.max(-r.top+NH,0)/Math.max(span,1),1);
+  cx+=(mx-cx)*.08;cy+=(my-cy)*.08;
+  const e=p*p*(3-2*p);
+  // words slide apart behind the photo; photo steps forward
+  w1.style.transform=`translate(${-e*48+cx*-3}vw,${cy*-2}vh)`;
+  w2.style.transform=`translate(${e*48+cx*-3}vw,${cy*-2}vh)`;
+  me.style.transform=`translate(${cx*14}px,${cy*8}px) scale(${1+e*.14}) rotateY(${cx*6}deg)`;
+  halo.style.transform=`translateX(-50%) scale(${1+e*.5})`;
+  badge.style.translate=`${cx*-30}px ${cy*-20}px`;
+  foot.style.opacity=1-Math.max(0,(e-.55)/.35);
+  requestAnimationFrame(f)}
+requestAnimationFrame(f);
+})();
 </script>
 </body>
 </html>
